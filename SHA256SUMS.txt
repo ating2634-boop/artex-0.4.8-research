@@ -1,3 +1,13 @@
+# Release v0.4.8 附件校验和（SHA-256）
+#
+# 用法:
+#   sha256sum -c SHA256SUMS.txt        (Linux / macOS)
+#   Get-FileHash <file> -Algorithm SHA256   (Windows)
+#
+# 注意: GitHub 上传时净化了含中文的文件名，
+#       ARTEX菠菜专武（带武器库）.7z  ->  ARTEX.7z   （文件内容未改动）
+#       ARTEX-0.4.8-v2-linux-x64.tar.gz 为已换入授权补丁版 artex 并脱敏数据库口令的重打包件
+
 b2be73643673bef496c45111f978103d83bf86c3d4975dc3b15228d02adafed7  ARTEX-0.4.8-v2-linux-x64.tar.gz
 3a29930666981067e06b06324a30f8a00a0aad8674c4ac497c390f4dd5fdf739  ARTEX-private.zip
-0fddcdb08c0b1da5394f645055d13316073338ce813d867c5ece6d35b01e4b05  ARTEX菠菜专武（带武器库）.7z
+0fddcdb08c0b1da5394f645055d13316073338ce813d867c5ece6d35b01e4b05  ARTEX.7z
