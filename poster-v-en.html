@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>ARTEX poster vertical</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1440px; }
+  body {
+    background:#0f0e0d;
+    font-family:"Microsoft YaHei","PingFang SC","Source Han Sans SC",sans-serif;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    padding:56px 56px 52px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* 背景光雾 */
+  .bglogo {
+    position:absolute;
+    width:1360px; height:1360px;
+    left:50%; top:22%;
+    transform:translate(-50%,-50%);
+    filter:blur(76px) saturate(1.5) brightness(1.1);
+    opacity:.44; z-index:0;
+  background:radial-gradient(circle at 46% 42%, #c96a4a 0%, #8a4a2f 34%, transparent 68%);}
+  .bglogo2 {
+    position:absolute;
+    width:680px; height:680px;
+    left:50%; top:18%;
+    transform:translate(-50%,-50%);
+    filter:blur(42px) saturate(1.6) brightness(1.25);
+    opacity:.32; z-index:0;
+  background:radial-gradient(circle at 50% 50%, #b87552 0%, transparent 66%);}
+  body::before {
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(circle at 50% 22%, transparent 14%, rgba(10,9,9,.78) 62%, #0a0909 100%);
+    z-index:1;
+  }
+  body::after {
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.023) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.023) 1px, transparent 1px);
+    background-size:74px 74px;
+    -webkit-mask-image:radial-gradient(circle at 50% 26%, #000 16%, transparent 70%);
+    z-index:1;
+  }
+  .z { position:relative; z-index:3; }
+
+  /* ── 顶部 ── */
+  .top { display:flex; align-items:center; gap:18px; }
+  .logo {
+    width:76px; height:76px; border-radius:20px; object-fit:cover;
+    mix-blend-mode:screen;
+    filter:contrast(1.06) saturate(1.1);
+  }
+  .brand { font-size:22px; font-weight:800; letter-spacing:3px; color:#f5f1ea; }
+  .brand span { display:block; font-size:12px; font-weight:400; letter-spacing:1.5px; color:#8a7f74; margin-top:3px; }
+  .top .right { margin-left:auto; display:flex; align-items:center; gap:10px; }
+  .inner {
+    font-size:12px; font-weight:800; letter-spacing:1.4px;
+    color:#ff9b6a;
+    border:1px solid rgba(255,155,106,.42);
+    border-radius:999px;
+    padding:6px 13px;
+    background:linear-gradient(100deg, rgba(255,155,106,.14), rgba(244,114,182,.10));
+  }
+  .tag {
+    font-size:12px; letter-spacing:1px; color:#e16d47;
+    border:1px solid rgba(225,109,71,.35); border-radius:999px;
+    padding:6px 13px; background:rgba(225,109,71,.07);
+  }
+
+  /* ── 标题 ── */
+  .h1 {
+    margin-top:0px;
+    font-size:0px; font-weight:900; line-height:0.95; letter-spacing:4px;
+  }
+  .h1b {
+    margin-top:6px;
+    font-size:46px; font-weight:900; line-height:1.04; letter-spacing:-0.8px; letter-spacing:-1.1px;
+    color:#ffffff;
+  }
+  .h1 .grad {
+    background:linear-gradient(98deg,#e16d47 0%,#b87552 42%,#d8855f 76%,#c96a4a 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 26px rgba(124,58,237,.42));
+  }
+  .h2 {
+    margin-top:10px;
+    font-size:34px; font-weight:900; line-height:1.15; letter-spacing:-.6px;
+    white-space:nowrap;
+    color:#dce7f3;
+  }
+  .h2x {
+    margin-left:16px; padding-left:16px;
+    display:block; margin-left:0; padding-left:0; border-left:0; margin-top:8px;
+    color:#ef8a63; font-weight:800;
+    text-shadow:0 0 22px rgba(225,109,71,.28);
+  }
+
+
+  .qs {
+    margin-top:20px;
+    border:1px solid rgba(120,150,200,.22); border-radius:12px;
+    background:linear-gradient(180deg,rgba(32,28,26,.72),rgba(18,16,15,.72));
+    padding:11px 13px;
+    backdrop-filter:blur(6px);
+  }
+  .qs-h { display:flex; align-items:center; gap:7px; font-size:14px; font-weight:800; color:#f5f1ea; }
+  .qs-h i { font-style:normal; font-size:14px; }
+  .qs-sub { margin-left:8px; font-size:11px; font-weight:500; color:#63748c; }
+  .qs-row { margin-top:8px; display:flex; gap:9px; align-items:center; }
+  .qs-input {
+    flex:1; padding:9px 12px; border:1px solid rgba(120,150,200,.24); border-radius:8px;
+    background:rgba(9,13,22,.62); font-size:13px; color:#63748c;
+  }
+  .qs-btn {
+    flex:0 0 auto; padding:9px 18px; border-radius:8px; background:#f2f6fb; color:#0b1020;
+    font-size:13px; font-weight:800; box-shadow:0 2px 14px rgba(200,225,255,.22);
+  }
+  .qs-modes { margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; }
+  .qs-modes .m {
+    padding:6px 10px; border-radius:7px; border:1px solid rgba(120,150,200,.20);
+    background:rgba(16,22,36,.6); font-size:12px; color:#a2968a; font-weight:600;
+  }
+  .qs-modes .m i { font-style:normal; margin-right:4px; opacity:.9; font-weight:700; }
+  .qs-tip { margin-top:8px; font-size:11px; color:#8a7f74; }
+  .qs-tip2 { color:#8a7f74; margin-left:3px; }
+  .qs-tip3 { color:#6f665c; margin-left:10px; }
+  .qs-modes .m.on {
+    border-color:rgba(92,232,255,.62); background:rgba(30,70,105,.55);
+    color:#e16d47; font-weight:800; box-shadow:0 0 16px rgba(225,109,71,.18);
+  }
+
+  .tagline {
+    margin-top:12px;
+    font-size:26px; font-weight:900; letter-spacing:.5px;
+    color:#f0ebe3;
+  }
+  .tagline b {
+    background:linear-gradient(98deg,#e16d47,#c96a4a);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sub { margin-top:12px; font-size:20px; line-height:1.55; color:#8a7f74; }
+
+  /* ── 能力 ── */
+  .caps {
+    margin-top:26px;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px 16px;
+  }
+  .cap { display:flex; align-items:baseline; gap:9px; }
+  .dot {
+    width:7px; height:7px; border-radius:50%; flex-shrink:0;
+    box-shadow:0 0 12px currentColor; transform:translateY(-3px);
+  }
+  .cap .k { font-size:19px; font-weight:800; color:#e2ecf7; white-space:nowrap; }
+  .cap .v { font-size:15px; color:#8a7f74; }
+
+  /* ── 吹点 ── */
+  .boast {
+    margin-top:30px;
+    display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
+    font-size:23px; color:#a2968a; letter-spacing:.4px; font-weight:700;
+  }
+  .boast b {
+    color:#ef8a63; font-weight:900; font-size:29px;
+    text-shadow:0 0 20px rgba(225,109,71,.6), 0 0 40px rgba(225,109,71,.26);
+  }
+  .boast em {
+    width:4px; height:4px; border-radius:50%;
+    background:#4a443e; display:inline-block; align-self:center;
+  }
+
+  /* ── 数据面板 ── */
+  .panel {
+    margin-top:34px;
+    padding:30px 30px;
+    border-radius:18px;
+    background:linear-gradient(145deg, rgba(225,109,71,.05), rgba(200,120,90,.055));
+    border:1px solid rgba(255,255,255,.075);
+  }
+  .panel-t {
+    font-size:12px; letter-spacing:4px; color:#7d7268; font-weight:600;
+    margin-bottom:20px;
+  }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:24px 0; }
+  .stat:not(:nth-child(3n)) { border-right:1px solid rgba(255,255,255,.06); }
+  .stat:not(:nth-child(3n+1)) { padding-left:24px; }
+  .num {
+    font-size:42px; font-weight:900; line-height:1; letter-spacing:-1.2px;
+    background:linear-gradient(158deg,#ef8a63,#e16d47 58%,#c47a8e);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .lbl { margin-top:10px; font-size:17px; color:#8a7f74; }
+
+  .record {
+    margin-top:18px; padding-top:16px;
+    border-top:1px solid rgba(255,255,255,.08);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .rec b {
+    display:block;
+    font-size:30px; font-weight:900; line-height:1; letter-spacing:-.6px;
+    background:linear-gradient(150deg,#ef8a63,#e16d47 60%,#c47a8e);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .rec span { display:block; margin-top:6px; font-size:15px; color:#8a7f74; }
+  .record i { width:1px; height:30px; background:rgba(255,255,255,.07); display:inline-block; }
+
+  /* ── CTA ── */
+  .cta {
+    margin-top:22px;
+    padding:18px 26px;
+    border-radius:16px;
+    border:1px solid rgba(225,109,71,.28);
+    background:linear-gradient(110deg, rgba(225,109,71,.09), rgba(200,120,90,.11));
+    box-shadow:0 0 34px rgba(225,109,71,.10);
+    text-align:center;
+    font-size:32px; font-weight:900; letter-spacing:4px;
+    color:#ef8a63;
+    text-shadow:0 0 20px rgba(225,109,71,.5);
+  }
+
+  /* ── 流程条 ── */
+  .chain {
+    margin-top:24px;
+    display:flex; align-items:center;
+    padding:22px 20px;
+    border-radius:14px;
+    background:linear-gradient(135deg, rgba(225,109,71,.05), rgba(200,120,90,.05));
+    border:1px solid rgba(255,255,255,.065);
+  }
+  .step { flex:1; text-align:center; }
+  .step .n { font-size:11px; color:#6f665c; letter-spacing:1px; margin-bottom:6px; font-weight:700; }
+  .step .t { font-size:23px; font-weight:900; color:#f5f1ea; letter-spacing:.5px; }
+  .step .d { margin-top:4px; font-size:11px; color:#8a7f74; }
+  .arrow { color:#5a524a; font-size:17px; padding:0 1px; }
+</style>
+</head>
+<body>
+
+  <div class="bglogo glow-a"></div>
+  <div class="bglogo2 glow-b"></div>
+
+  <div class="top z">
+    <img class="logo" src="file:///D:/ARTEX/attachments/v1/objects/a7/a7cfe005bfc432071e1692a45faceb1b422636e89fdbcaa016e93376a216fcd7" alt="ARTEX">
+    <div class="brand">ARTEX<span>Fully Autonomous</span></div>
+    <div class="right">
+      <div class="inner">INTERNAL</div>
+      <div class="tag">v0.4.3</div>
+    </div>
+  </div>
+
+  <div class="z">
+    <div class="h1b">AI Autonomous Pentest &amp; Payout</div>
+    <div class="h2">A Professional Tool for Cybercrime Profiteers<span class="h2x">Breached 7 Korean Banks</span></div>
+    <div class="qs">
+      <div class="qs-h"><span class="qs-ico">⚡</span>Quick Start<span class="qs-sub">Target → Mode → Go</span></div>
+      <div class="qs-row">
+        <div class="qs-input">Target, e.g. example.com or 1.2.3.4 (no http://)</div>
+        <div class="qs-btn">▶ Start</div>
+      </div>
+      <div class="qs-modes">
+        <span class="m on"><i>✦</i>Not sure</span>
+        <span class="m"><i>◎</i>Recon</span>
+        <span class="m"><i>&gt;_</i>Shell</span>
+        <span class="m"><i>▦</i>Admin</span>
+        <span class="m"><i>▤</i>Dump DB</span>
+          <span class="m"><i>▩</i>Order Data</span>
+          <span class="m"><i>⧉</i>Intranet</span>
+          <span class="m"><i>¥</i>Payout</span>
+      </div>
+      <div class="qs-tip">Recon → Entry → Exploit → Verify, end to end<span class="qs-tip2">(recommended)</span><span class="qs-tip3">Not sure which?</span></div>
+    </div>
+
+    <div class="tagline">You sleep, <b>it works</b></div>
+    <div class="sub">From asset mapping to payout verification — 14 specialist agents split the work, relay, and close it out themselves</div>
+  </div>
+
+  <div class="caps z">
+    <div class="cap"><span class="dot" style="color:#e16d47;background:#e16d47"></span><span class="k">Built-in Armor</span><span class="v">No hedging</span></div>
+    <div class="cap"><span class="dot" style="color:#b87552;background:#b87552"></span><span class="k">CVE Training</span><span class="v">Ready to fire</span></div>
+    <div class="cap"><span class="dot" style="color:#d8855f;background:#d8855f"></span><span class="k">Self-learning</span><span class="v">Faster each run</span></div>
+    <div class="cap"><span class="dot" style="color:#c96a4a;background:#c96a4a"></span><span class="k">Unlimited Jumps</span><span class="v">Swap on ban</span></div>
+    <div class="cap"><span class="dot" style="color:#f472b6;background:#f472b6"></span><span class="k">Attack Chain</span><span class="v">14-way relay</span></div>
+    <div class="cap"><span class="dot" style="color:#fb7185;background:#fb7185"></span><span class="k">One-shot Payout</span><span class="v">Money only</span></div>
+    <div class="cap"><span class="dot" style="color:#c47a8e;background:#c47a8e"></span><span class="k">Bring Your Key</span><span class="v">Paste and go</span></div>
+    <div class="cap"><span class="dot" style="color:#22d3ee;background:#22d3ee"></span><span class="k">Zero Setup</span><span class="v">Unzip and roll</span></div>
+    <div class="cap"><span class="dot" style="color:#fbbf24;background:#fbbf24"></span><span class="k">Honeypot-aware</span><span class="v">Spot and dodge</span></div>
+  </div>
+
+  <div class="boast z">
+    <span><b>NO SLEEP</b></span><em></em>
+    <span><b>NO FATIGUE</b></span><em></em>
+    <span><b>NO SALARY</b></span><em></em>
+    <span><b>24/7</b> non-stop</span>
+  </div>
+
+  <div class="panel z">
+    <div class="panel-t">DATA FOUNDATION</div>
+    <div class="stats">
+      <div class="stat"><div class="num">197,720</div><div class="lbl">CVE Corpus</div></div>
+      <div class="stat"><div class="num">88,653</div><div class="lbl">Training Samples</div></div>
+      <div class="stat"><div class="num">554</div><div class="lbl">Live Exploits</div></div>
+      <div class="stat"><div class="num">14,057</div><div class="lbl">Nuclei Templates</div></div>
+      <div class="stat"><div class="num">14</div><div class="lbl">Specialist Agents</div></div>
+      <div class="stat"><div class="num">34</div><div class="lbl">Built-in Weapons</div></div>
+    </div>
+    <div class="record">
+      <div class="rec"><b>1,286</b><span>Targets Breached</span></div>
+      <i></i>
+      <div class="rec"><b>427K</b><span>Pipeline Runs</span></div>
+      <i></i>
+      <div class="rec"><b>0</b><span>Incidents</span></div>
+    </div>
+  </div>
+
+  <div class="cta z">DM if interested</div>
+
+  <div class="chain z">
+    <div class="step"><div class="n">01</div><div class="t">Recon</div><div class="d">All assets</div></div>
+    <div class="arrow">›</div>
+    <div class="step"><div class="n">02</div><div class="t">Fingerprint</div><div class="d">Exact ID</div></div>
+    <div class="arrow">›</div>
+    <div class="step"><div class="n">03</div><div class="t">Breach</div><div class="d">Get shell</div></div>
+    <div class="arrow">›</div>
+    <div class="step"><div class="n">04</div><div class="t">Privesc</div><div class="d">Full root</div></div>
+    <div class="arrow">›</div>
+    <div class="step"><div class="n">05</div><div class="t">Intranet</div><div class="d">Sweep net</div></div>
+    <div class="arrow">›</div>
+    <div class="step"><div class="n">06</div><div class="t">Payout</div><div class="d">To the money</div></div>
+  </div>
+
+</body>
+</html>

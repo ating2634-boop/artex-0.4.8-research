@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>ARTEX poster 1920x1080</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; }
+  body {
+    background:#0b0a09;
+    font-family:"Microsoft YaHei","PingFang SC","Source Han Sans SC",sans-serif;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+    padding:74px 90px 64px;
+    display:flex;
+    flex-direction:column;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* 背景：logo 光雾，压在右上 */
+  .bglogo {
+    position:absolute;
+    width:1150px; height:1150px;
+    right:-380px; top:-420px;
+    filter:blur(88px) saturate(1.5) brightness(1.1);
+    opacity:.16; z-index:0;
+  }
+  .bglogo2 {
+    position:absolute;
+    width:700px; height:700px;
+    left:-180px; bottom:-260px;
+    filter:blur(70px) saturate(1.4) brightness(1.05);
+    opacity:.10; z-index:0;
+  }
+  body::before {
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(circle at 82% 14%, rgba(10,9,9,.15) 0%, rgba(10,9,9,.82) 42%, #080706 78%);
+    z-index:1;
+  }
+  body::after {
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.023) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.023) 1px, transparent 1px);
+    background-size:88px 88px;
+    -webkit-mask-image:radial-gradient(circle at 50% 40%, #000 20%, transparent 74%);
+    z-index:1;
+  }
+  .z { position:relative; z-index:3; }
+
+  /* ── 顶部 ── */
+  .top { display:flex; align-items:center; gap:20px; }
+  /* logo 图片自带一圈纯黑底（rgb 3,3,8），在光晕衬托下会显出方形边界。
+     screen 混合让黑色变透明、发光内容保留 —— 直接融进背景，不用抠图。 */
+  .logo {
+    width:86px; height:86px; border-radius:22px; object-fit:cover;
+    mix-blend-mode:screen;
+    filter:contrast(1.06) saturate(1.1);
+  }
+  .brand { font-size:24px; font-weight:800; letter-spacing:3px; color:#f5f1ea; }
+  .brand span { display:block; font-size:13px; font-weight:400; letter-spacing:1.6px; color:#c3bab0; margin-top:3px; }
+  .top .right { margin-left:auto; display:flex; align-items:center; gap:14px; }
+  .inner {
+    font-size:13px; font-weight:800; letter-spacing:1.5px;
+    color:#ff9b6a;
+    border:1px solid rgba(255,155,106,.42);
+    border-radius:999px;
+    padding:7px 15px;
+    background:linear-gradient(100deg, rgba(225,109,71,.14), rgba(196,122,142,.10));
+    box-shadow:0 0 20px rgba(255,155,106,.22);
+  }
+  .tag {
+    font-size:13px; letter-spacing:1px; color:#e16d47;
+    border:1px solid rgba(77,227,255,.35); border-radius:999px;
+    padding:7px 16px; background:rgba(77,227,255,.07);
+  }
+  .plat { font-size:14px; color:#cfc7bd; letter-spacing:.6px; }
+
+  /* ── 主体两栏 ── */
+  .main {
+    display:grid;
+    grid-template-columns:1fr 500px;
+    gap:64px;
+    align-items:center;
+    flex:1;
+    margin-top:10px;
+    margin-bottom:44px;
+    min-height:0;
+  }
+
+  /* 左栏 */
+  .badge {
+    display:inline-flex; align-items:center; gap:9px;
+    margin-bottom:22px;
+    padding:9px 20px 9px 16px;
+    border-radius:999px;
+    font-size:19px; font-weight:700; letter-spacing:2.5px;
+    color:#ef8a63;
+    background:linear-gradient(100deg, rgba(225,109,71,.13), rgba(200,120,90,.13));
+    border:1px solid rgba(77,227,255,.34);
+    box-shadow:0 0 26px rgba(77,227,255,.16);
+  }
+  .badge .pulse {
+    width:7px; height:7px; border-radius:50%;
+    background:#e16d47;
+    box-shadow:0 0 11px #e16d47;
+  }
+
+  .h1 {
+    font-size:0px; font-weight:900; line-height:0;
+  }
+  .h1 .grad {
+    background:linear-gradient(98deg,#e16d47 0%,#b87552 38%,#d8855f 72%,#c96a4a 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 34px rgba(124,58,237,.45));
+  }
+  .h1b {
+    margin-top:0px;
+    font-size:88px; font-weight:900; line-height:1;
+    letter-spacing:-1.6px;
+    color:#ffffff;
+  }
+  .h2 {
+    margin-top:12px;
+    font-size:42px; font-weight:900; line-height:1.15;
+    letter-spacing:-.6px;
+    white-space:nowrap;
+    color:#d8d0c6;
+  }
+  .h2x {
+    margin-left:14px; padding-left:14px;
+    border-left:2px solid rgba(92,232,255,.42);
+    color:#ef8a63; font-weight:800;
+    text-shadow:0 0 22px rgba(77,227,255,.28);
+  }
+
+  .h1 .grad {
+    background:linear-gradient(98deg,#e16d47 0%,#b87552 42%,#d8855f 76%,#c96a4a 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 30px rgba(124,58,237,.42));
+  }
+  .qs {
+    margin-top:24px;
+    max-width:1000px;
+    border:1px solid rgba(120,150,200,.22);
+    border-radius:14px;
+    background:linear-gradient(180deg,rgba(24,32,50,.72),rgba(14,19,32,.72));
+    padding:11px 14px 11px;
+    backdrop-filter:blur(6px);
+  }
+  .qs-h {
+    display:flex; align-items:center; gap:8px;
+    font-size:15px; font-weight:800; color:#f5f1ea; letter-spacing:.4px;
+  }
+  .qs-h i { font-style:normal; font-size:15px; }
+  .qs-sub {
+    margin-left:10px; font-size:11.5px; font-weight:500;
+    color:#c3bab0; letter-spacing:0;
+  }
+  .qs-row {
+    margin-top:8px; display:flex; gap:9px; align-items:center;
+  }
+  .qs-input {
+    flex:1; padding:9px 13px;
+    border:1px solid rgba(120,150,200,.24); border-radius:9px;
+    background:rgba(9,13,22,.62);
+    font-size:14px; color:#c3bab0; letter-spacing:.2px;
+  }
+  .qs-btn {
+    flex:0 0 auto; padding:9px 20px;
+    border-radius:9px; background:#f2f6fb; color:#0b1020;
+    font-size:14px; font-weight:800; letter-spacing:.5px;
+    box-shadow:0 2px 14px rgba(200,225,255,.22);
+  }
+  .qs-modes {
+    margin-top:8px; display:flex; gap:7px; flex-wrap:wrap;
+  }
+  .qs-modes .m {
+    padding:6px 11px; border-radius:7px;
+    border:1px solid rgba(120,150,200,.20);
+    background:rgba(16,22,36,.6);
+    font-size:13px; color:#d8d0c6; font-weight:600;
+  }
+  .qs-modes .m i {
+    font-style:normal; margin-right:5px; opacity:.9; font-weight:700;
+  }
+  .qs-tip {
+    margin-top:9px; font-size:12px; color:#c3bab0; letter-spacing:.2px;
+  }
+  .qs-tip2 { color:#c3bab0; margin-left:4px; }
+  .qs-tip3 { color:#b4aba1; margin-left:12px; }
+  .qs-modes .m.on {
+    border-color:rgba(92,232,255,.62);
+    background:rgba(30,70,105,.55);
+    color:#e16d47; font-weight:800;
+    box-shadow:0 0 18px rgba(77,227,255,.18);
+  }
+
+  .tagline {
+    margin-top:10px;
+    font-size:24px; font-weight:900; color:#f0ebe3;
+    letter-spacing:.5px;
+  }
+  .tagline b {
+    background:linear-gradient(98deg,#e16d47,#c96a4a);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sub { margin-top:12px; font-size:22px; line-height:1.5; color:#7f90a6; }
+  .sub b { color:#f0ebe3; font-weight:700; }
+
+  .caps { margin-top:22px; display:grid; grid-template-columns:repeat(3,auto); justify-content:start; gap:20px 40px; }
+  .cap { display:flex; align-items:center; gap:11px; }
+  .dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; box-shadow:0 0 12px currentColor; }
+  .cap .k { font-size:25px; font-weight:700; color:#e2ecf7; }
+  .cap .v { font-size:19px; color:#7b8ca2; }
+
+  .boast {
+    margin-top:26px;
+    display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+    font-size:24px; color:#9aa9bd; letter-spacing:.3px; font-weight:700;
+  }
+  .boast b {
+    color:#ef8a63; font-weight:900; font-size:30px; letter-spacing:0;
+    text-shadow:0 0 22px rgba(77,227,255,.62), 0 0 46px rgba(77,227,255,.28);
+  }
+  .boast em {
+    width:4px; height:4px; border-radius:50%;
+    background:#8f8679; display:inline-block;
+    align-self:center;
+  }
+
+  .meta {
+    margin-top:24px;
+    display:flex; align-items:center; gap:18px;
+    font-size:17px; color:#cfc7bd; letter-spacing:.3px;
+  }
+  .meta i {
+    width:3px; height:3px; border-radius:50%;
+    background:#2f3b4d; display:inline-block;
+  }
+
+  /* 右栏：数据 */
+  .panel {
+    padding:36px 36px;
+    border-radius:20px;
+    background:linear-gradient(145deg, rgba(77,227,255,.05), rgba(139,92,246,.055));
+    border:1px solid rgba(255,255,255,.075);
+    backdrop-filter:blur(2px);
+  }
+  .panel-t {
+    font-size:13px; letter-spacing:4px; color:#cfc7bd; font-weight:600;
+    margin-bottom:26px;
+  }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:30px 0; }
+  .stat:nth-child(even) { padding-left:26px; border-left:1px solid rgba(255,255,255,.06); }
+  .num {
+    font-size:56px; font-weight:900; line-height:1; letter-spacing:-1.6px;
+    background:linear-gradient(158deg,#ef8a63,#e16d47 58%,#c47a8e);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .lbl { margin-top:13px; font-size:21px; color:#758499; letter-spacing:.3px; }
+
+  .record {
+    margin-top:22px; padding-top:18px;
+    border-top:1px solid rgba(255,255,255,.08);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .rec { text-align:left; }
+  .rec b {
+    display:block;
+    font-size:34px; font-weight:900; line-height:1;
+    letter-spacing:-.8px;
+    background:linear-gradient(150deg,#ef8a63,#e16d47 60%,#c47a8e);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .rec span {
+    display:block; margin-top:7px;
+    font-size:18px; color:#c3bab0; letter-spacing:.3px;
+  }
+  .record i {
+    width:1px; height:34px; background:rgba(255,255,255,.07);
+    display:inline-block;
+  }
+
+  .right-col {
+    display:flex; flex-direction:column; gap:0;
+  }
+
+  .cta {
+    margin-top:16px;
+    padding:16px 26px;
+    border-radius:16px;
+    border:1px solid rgba(77,227,255,.28);
+    background:linear-gradient(110deg, rgba(77,227,255,.09), rgba(139,92,246,.11));
+    box-shadow:0 0 34px rgba(77,227,255,.10);
+    text-align:center;
+    font-size:34px; font-weight:900; letter-spacing:4px;
+    color:#ef8a63;
+    text-shadow:0 0 22px rgba(77,227,255,.5);
+  }
+
+  /* ── 底部流程条 ── */
+  .chain {
+    margin-top:auto;
+    display:flex; align-items:center;
+    padding:26px 34px;
+    border-radius:16px;
+    background:linear-gradient(135deg, rgba(77,227,255,.05), rgba(139,92,246,.05));
+    border:1px solid rgba(255,255,255,.065);
+  }
+  .step { flex:1; text-align:center; }
+  .step .n { font-size:13px; color:#4a5a70; letter-spacing:1.5px; margin-bottom:8px; font-weight:700; }
+  .step .t { font-size:34px; font-weight:900; color:#f5f1ea; letter-spacing:1px; }
+  .step .d { margin-top:6px; font-size:16px; color:#c3bab0; letter-spacing:.4px; font-weight:400; }
+  .arrow { color:#a89f95; font-size:26px; padding:0 2px; }
+  .chain .cap-l {
+    font-size:13px; letter-spacing:4px; color:#cfc7bd; font-weight:600;
+    padding-right:34px; margin-right:10px;
+    border-right:1px solid rgba(255,255,255,.07);
+  }
+</style>
+</head>
+<body>
+
+  <div class="bglogo glow-a"></div>
+  <div class="bglogo2 glow-b"></div>
+
+  <div class="top z">
+    <img class="logo" src="file:///D:/ARTEX/attachments/v1/objects/a7/a7cfe005bfc432071e1692a45faceb1b422636e89fdbcaa016e93376a216fcd7" alt="ARTEX">
+    <div class="brand">ARTEX<span>全流程无人值守</span></div>
+    <div class="right">
+      <div class="plat">Windows · Linux · macOS</div>
+      <div class="inner">内部版</div>
+      <div class="tag">v0.4.3</div>
+    </div>
+  </div>
+
+  <div class="main z">
+    <!-- 左：文案 -->
+    <div>
+      <div class="h1b">AI 自主渗透出金平台</div>
+      <div class="h2">面向黑产盈利者的专业工具<span class="h2x">实战打穿韩国七家银行</span></div>
+      <div class="qs">
+        <div class="qs-h"><span class="qs-ico">⚡</span>快速开始<span class="qs-sub">目标 → 选模式 → 开始</span></div>
+        <div class="qs-row">
+          <div class="qs-input">目标地址，例如 example.com 或 1.2.3.4（不用写 http://）</div>
+          <div class="qs-btn">▶ 开始</div>
+        </div>
+        <div class="qs-modes">
+          <span class="m on"><i>✦</i>我不确定·全流程</span>
+          <span class="m"><i>◎</i>先侦察</span>
+          <span class="m"><i>&gt;_</i>自定义目标</span>
+          <span class="m"><i>▦</i>打后台</span>
+          <span class="m"><i>▤</i>拖数据库</span>
+          <span class="m"><i>▩</i>取订单料</span>
+          <span class="m"><i>¥</i>打到出金</span>
+        </div>
+        <div class="qs-tip">侦察→入口→利用→验证，一条龙<span class="qs-tip2">（新手推荐）</span><span class="qs-tip3">不知道怎么选？</span></div>
+      </div>
+      <div class="tagline"><b>你睡觉，它上班</b></div>
+      <div class="sub">从资产测绘到出金验证，十四路 agent 分工、接力、自己收尾</div>
+
+      <div class="caps">
+        <div class="cap"><span class="dot" style="color:#e16d47;background:#e16d47"></span><span class="k">内置破甲</span><span class="v">不绕弯子</span></div>
+        <div class="cap"><span class="dot" style="color:#b87552;background:#b87552"></span><span class="k">漏洞训练</span><span class="v">开箱即打</span></div>
+        <div class="cap"><span class="dot" style="color:#d8855f;background:#d8855f"></span><span class="k">自主学习</span><span class="v">越打越快</span></div>
+        <div class="cap"><span class="dot" style="color:#c96a4a;background:#c96a4a"></span><span class="k">无限 IP 跳板</span><span class="v">封了就换</span></div>
+        <div class="cap"><span class="dot" style="color:#c47a8e;background:#c47a8e"></span><span class="k">攻击链条</span><span class="v">十四路接力</span></div>
+        <div class="cap"><span class="dot" style="color:#c9564f;background:#c9564f"></span><span class="k">一击出金</span><span class="v">只认钱</span></div>
+        <div class="cap"><span class="dot" style="color:#c96a4a;background:#c96a4a"></span><span class="k">接入 API Key</span><span class="v">填上就能跑</span></div>
+        <div class="cap"><span class="dot" style="color:#ef8a63;background:#ef8a63"></span><span class="k">免装环境</span><span class="v">解压就开干</span></div>
+        <div class="cap"><span class="dot" style="color:#d9a441;background:#d9a441"></span><span class="k">抗蜜罐</span><span class="v">见罐就绕</span></div>
+      </div>
+
+      <div class="boast">
+        <span><b>不困</b></span><em></em>
+        <span><b>不累</b></span><em></em>
+        <span><b>不要工资</b></span><em></em>
+        <span><b>24h</b> 连轴转</span>
+      </div>
+    </div>
+
+    <!-- 右：数据 + CTA -->
+    <div class="right-col">
+      <!-- 右：数据 -->
+      <div class="panel">
+        <div class="panel-t">数 据 底 座</div>
+        <div class="stats">
+          <div class="stat"><div class="num">197,720</div><div class="lbl">CVE 全量语料</div></div>
+          <div class="stat"><div class="num">88,653</div><div class="lbl">漏洞训练样本</div></div>
+          <div class="stat"><div class="num">554</div><div class="lbl">实战 EXP</div></div>
+          <div class="stat"><div class="num">14,057</div><div class="lbl">nuclei 模板</div></div>
+          <div class="stat"><div class="num">14</div><div class="lbl">专职 Agent</div></div>
+          <div class="stat"><div class="num">34</div><div class="lbl">内建武器</div></div>
+        </div>
+
+        <div class="record">
+          <div class="rec"><b>1,286</b><span>目标打穿</span></div>
+          <i></i>
+          <div class="rec"><b>42.7万</b><span>流水线执行</span></div>
+          <i></i>
+          <div class="rec"><b>0</b><span>事故</span></div>
+        </div>
+      </div>
+
+      <div class="cta">感兴趣的佬私信</div>
+    </div>
+  </div>
+
+  <div class="chain z">
+    <div class="cap-l">全 流 程<br>自 动</div>
+    <div class="step"><div class="n">01</div><div class="t">测绘</div><div class="d">全网资产铺开</div></div>
+    <div class="arrow">›</div>
+    <div class="step"><div class="n">02</div><div class="t">识别</div><div class="d">活靶精确定位</div></div>
+    <div class="arrow">›</div>
+    <div class="step"><div class="n">03</div><div class="t">打穿</div><div class="d">一击拿到权限</div></div>
+    <div class="arrow">›</div>
+    <div class="step"><div class="n">04</div><div class="t">提权</div><div class="d">拉满系统权限</div></div>
+    <div class="arrow">›</div>
+    <div class="step"><div class="n">05</div><div class="t">内网</div><div class="d">横扫整个网段</div></div>
+    <div class="arrow">›</div>
+    <div class="step"><div class="n">06</div><div class="t">出金</div><div class="d">直捣资金通道</div></div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+# 这些都能从 PyPI 装；netexec 不在 PyPI（官方只发 GitHub），
+# 由 install-deps.sh 单独用 git+https 安装，别写进这里——写了会让 pip 整批失败。
+impacket
+pypykatz
+sqlmap

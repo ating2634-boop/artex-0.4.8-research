@@ -1,0 +1,220 @@
+# backend
+/data/
+*.db
+*.db-wal
+*.db-shm
+config.json
+scheduler_state.json
+__pycache__/
+*.pyc
+*.pyo
+
+# frontend
+web/node_modules/
+web/.next/
+web/tsconfig.tsbuildinfo
+web/next-env.d.ts
+*.local
+
+# development tools
+.playwright-mcp/
+.playwright-cli/
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# docs
+/docs/
+
+# os
+.DS_Store
+Thumbs.db
+
+# claude code local state
+.claude/
+
+# 内嵌前端的单二进制产物
+/artex
+# 一键更新在可执行文件旁留下的中间产物（暂存件 / 备份 / 失败版本 / 升级标记）
+/artex.new
+/artex.new.sha256
+/artex.old
+/artex.failed
+/artex.upgrade.json
+/server/webui/dist/
+/dist/
+
+# JWT 签名密钥（运行时生成，存项目根，绝不提交）
+/jwt.key
+
+# 反测绘伪装门控的 cookie 签名密钥（server/gate.go 生成，与 jwt.key 同处）
+# 泄露后只影响「隐匿层」——攻击者可伪造 cookie 通过门控看到这是 ARTEX，
+# 但绕不过 JWT 认证。仍然是密钥，不提交。
+/gate.key
+
+# Docker 部署生成的本地环境（含密码/密钥，不提交）
+.env
+
+# 调度器运行/模拟产生的事件日志（测试产物，不提交）
+*-events.csv
+
+# bench 基准测试相关（本地产物，不提交）
+/bench/
+/Dockerfile.bench
+/Dockerfile.bench.v2
+
+# ---- 本机部署产物（嵌入式运行时 / 桌面端 / 启动器）----
+# 编译好的单二进制（Windows 下带 .exe）
+/artex.exe
+# 便携版 PostgreSQL（~850 MB，装机时解压出来的）
+/pgsql/
+# 托盘启动器（源码保留，构建产物不提交）
+/launcher/bin/
+/launcher/obj/
+/launcher/dist/
+# Electron 桌面端（源码保留；node_modules 与打包产物不提交）
+/desktop/node_modules/
+/desktop/build/
+/desktop/dist/
+/desktop/dist-tmp/
+# 运行时杂项
+/ligolo-ng.yaml
+/.sock.lock
+
+# 无扩展名的杂项文件（含省略号，来源不明的外部操作产物）
+/*…*
+
+# ---- 另一套系统的运行时：DeepSeek Harness（DSH_HOME 被设成了本目录）----
+# 本机 DSH_HOME = D:\ARTEX，于是 DSH 的 profile、会话、凭据、插件市场、运行时
+# 全部落在 ARTEX 仓库根下。它们不属于本项目，也绝不能进版本库（.credentials.yaml
+# 里有真 token）。要彻底分开就得把 DSH_HOME 迁到另一盘，那是另一个动作；
+# 在迁移之前，这里逐项排除，保证 `git add -A` 不会把它们带上去。
+/dsh-purge/
+/dsh-market/
+/dsh-runtimes/
+/llm-deepseek/
+/profiles/
+/sessions/
+/storages/
+/cache/
+/attachments/
+/bin/
+/.agent-presets/
+/.credentials.yaml
+/.anonymous-user-id
+/prompt-inject.md
+
+# ---- ARTEX 本机运行数据（体积大 / 含真实数据，不提交）----
+# 便携版 PostgreSQL 数据目录（~180 MB，库里是真实任务、资产与凭据）
+/pgdata/
+# nuclei 模板（1.4 万个文件，运行时按需下载；doctor 优先用用户目录那份）
+/nuclei-templates/
+# 迁移备份包（artex.dump 14 MB + 还原脚本，属于数据不属于源码）
+/_archive/
+# 旧二进制备份（换装前的上一版 artex.exe）
+/artex.exe.bak-*
+# Python 字节码缓存
+tools/__pycache__/
+migration/__pycache__/
+
+# ---- 红队知识库（1.1 GB，含真实目标与明文口令，绝不进版本库）----
+# 为什么要写成「/redteam/* + !/redteam/go.mod」而不是整个 /redteam/：
+#   · redteam/pocs 下的目录名带中文，里面躺着一个 poc.go，Go 会报
+#     "malformed import path ... invalid char '支'"，把 go list/vet/test ./...
+#     整条命令打断；redteam/go.mod 是隔离用的模块边界，必须留在仓库里。
+#   · 但 /* 只忽略目录"内容"、不忽略目录本身，所以下一行的 ! 才能把 go.mod 救回来。
+#     （若写成 /redteam/ 忽略目录本身，git 规定子文件无法再被 re-include。）
+/redteam/*
+!/redteam/go.mod
+
+
+# Ed25519 签发私钥 —— 绝不提交、绝不打包
+licensing/priv.key
+
+# ---- 实际构建产物文件名（与上面的旧规则不匹配，2026-11 补）----
+/artex-final
+/artex-final.exe
+/artex-final.exe.bak.*
+/artex-test*.exe
+/artex-linux-amd64
+/artex-linux-arm64
+/artex-darwin-amd64
+/artex-darwin-arm64
+/artex-windows-amd64.exe
+/license.dat
+
+# ---- 根目录 artex* 构建产物通配（2026-11-02 补）----
+# 根层没有以 artex 开头的源码目录，可安全通配
+/artex-*
+/artex-
+/artex.exe~
+/artex*.exe
+*~
+/licgen.exe
+/licgenui.exe
+/licgen
+
+# ---- licgen 授权工具二进制（各平台）----
+/licgen*
+# ---- 根目录数据/日志导出 CSV（含真实目标与凭据，绝不入库）----
+/*.csv
+/*_backup.csv
+
+# ---- 跨平台工具二进制（打包时用，~1.9 GB，绝不入库）----
+/mac-tools/
+/linux-tools/
+/win-tools/
+# ---- 便携 PostgreSQL（~850 MB）----
+# /pgsql/ 已在上面忽略
+
+# ---- 临时排查脚本（含服务器凭据，绝不入库）----
+_ssh_*.py
+_*.py
+
+# ---- 本地部署/调试脚本（含明文口令，绝不入库）----
+/packaging/artex-*.sh
+/packaging/deploy-*.sh
+/packaging/diag-*.sh
+/packaging/sec-*.sh
+/packaging/verify-*.sh
+/packaging/final-check.sh
+/packaging/fix-oom.sh
+/packaging/emerg-free.sh
+/packaging/ops-cleanup.sh
+/packaging/clean-creds.sh
+/packaging/push-prompts.*
+/packaging/test-scopesentry.sh
+/migration/build_source_package.py
+/scripts/inject-env-facts.py
+/scripts/inject-kb-hook.py
+
+# ---- 备份 / 日志 / 一次性诊断脚本 ----
+*.bak
+*.orig
+*.rej
+*.swp
+pg.log
+packaging/diag-*.sh
+packaging/license-off-*/
+/repack*.sh
+
+# ---- 对外介绍文档（销售材料，只随发布包分发，不入代码库）----
+/ARTEX功能介绍.md
+/二改ARTEX黑产渗透功能介绍.md
+packaging/*功能介绍.md
+packaging/*新功能介绍.md
+
+# DSH 运行时文件
+.dshw-*.json
+.dshw-*/
+
+# 扫描/调试产物，不入库
+/runs/
+/artex-run.log
+/artex-err.log
+_tid.txt
+/data/traffic.log
+
+# 打包时的临时解压目录（3.5GB，不入库）
+pack-build/

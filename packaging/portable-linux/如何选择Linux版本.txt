@@ -1,0 +1,133 @@
+ARTEX Linux 版 · 怎么确认该用 amd64 还是 arm64
+============================================================
+
+一句话：登上去敲 `uname -m`，x86_64 就用 amd64 包，aarch64 就用 arm64 包。
+
+
+一、一条命令搞定
+------------------------------------------------------------
+    uname -m
+
+    x86_64                     → ARTEX-"TG: @xiaomajiang9919"二改带知识库-linux-amd64.tar.gz
+    aarch64  （或 arm64）      → ARTEX-"TG: @xiaomajiang9919"二改带知识库-linux-arm64.tar.gz
+    i686 / i386 / armv7l       → 两个包都不支持（包里都是 64 位程序）
+
+
+二、复制粘贴的完整自检（30 秒）
+------------------------------------------------------------
+    uname -m; getconf LONG_BIT; cat /etc/os-release | head -3; \
+    df -h / | tail -1; free -g | head -2
+
+逐项看什么：
+
+    uname -m            CPU 架构 —— 决定发哪个包
+    getconf LONG_BIT    必须是 64；如果是 32，说明用户态是 32 位，装不了
+    /etc/os-release     发行版与版本 —— 决定 install-deps.sh 走哪个包管理器
+                        认 apt-get(Debian/Ubuntu) / dnf(Fedora/RHEL8+) / yum(CentOS7)
+                        其它发行版（Alpine、Arch、openSUSE）脚本会直接退出
+    df -h /             根分区剩余空间 —— 包 680 MB，解压约 1.6 GB，建议 ≥5 GB
+    free -g             内存 —— 平台建议 8 GB 起，4 GB 能跑但并发 agent 容易 OOM
+
+典型输出（x86 机器）：
+
+    x86_64
+    64
+    NAME="Ubuntu"
+    VERSION="24.04.5 LTS (Noble Numbat)"
+    /dev/vda1        40G   12G   28G  30% /
+                  total        used        free
+    Mem:             7           1           5
+
+
+三、其它等价写法（任选其一）
+------------------------------------------------------------
+    dpkg --print-architecture          Debian/Ubuntu/Kali：amd64 或 arm64
+    rpm --eval '%{_arch}'              RHEL/CentOS/Rocky：x86_64 或 aarch64
+    lscpu | grep -i 'architecture'     直接打印 CPU 架构
+    arch                               简写版 uname -m
+    file /bin/ls                       ELF 64-bit ... x86-64 或 ARM aarch64
+    cat /proc/cpuinfo | grep -m1 -o 'aarch64\|x86_64'
+
+
+四、云服务器怎么快速猜（不能替代上面的命令）
+------------------------------------------------------------
+    平台        典型 ARM 实例                    典型 amd64 实例
+    阿里云      g8y / g7y（倚天 710）            g7 / c7 / e 系列
+    腾讯云      SA2 / SA3（星星海 ARM）          S5 / C5 系列
+    华为云      kc1 / kc2（鲲鹏）                c6 / s6 系列
+    AWS         t4g / m7g / c7g（Graviton）      t3 / m6i / c6i
+    Azure       Dpsv5 / Epsv5（Ampere）          Dsv5 / Esv5
+    Oracle A1.Flex（Ampere，免费层常给）        E4 / E5
+
+    以各厂商机型页为准。架构是内核层信息，**不登录看不到** ——
+    只有 Web 端口在跑的话，没有可靠的外部判断办法，必须 SSH 进去跑一次。
+
+
+五、装错包会怎样
+------------------------------------------------------------
+    1) install-deps.sh 第一步就退出，并打印：
+         包内 artex 架构是 [ELF 64-bit LSB executable, x86-64, ...]，
+         与本机 aarch64 不匹配——请换成对应架构的包
+
+    2) 跳过脚本直接跑主程序，会看到：
+         bash: ./artex: cannot execute binary file: Exec format error
+
+    两种都是「架构不匹配」，换包即可，不会损坏任何数据。
+
+
+六、不安装也能验包（拿到包先看一眼）
+------------------------------------------------------------
+    tar -tzf ARTEX-"TG: @xiaomajiang9919"二改带知识库-linux-arm64.tar.gz | head -3
+        → 第一行就是 ARTEX-linux-arm64/，目录名自带架构
+
+    tar -xzf ARTEX-"TG: @xiaomajiang9919"二改带知识库-linux-arm64.tar.gz
+    file ARTEX-linux-arm64/artex
+        → ELF 64-bit LSB executable, ARM aarch64     ✔ 对
+        → ELF 64-bit LSB executable, x86-64          ✘ 发错包了
+
+也可以用 readelf：
+    readelf -h ARTEX-linux-arm64/artex | grep Machine
+        → Machine: AArch64        （arm64）
+        → Machine: Advanced Micro Devices X86-64   （amd64）
+
+
+七、arm64 版的已知限制（选型前务必知道）
+------------------------------------------------------------
+arm64 包里 redteam/toolkit 的扫描器**多数仍是 x86_64 二进制**，
+只有 gogo_linux_arm64、fscan_linux_arm64 是真 aarch64：
+    subfinder / httpx / naabu / dnsx / katana / fscan(默认) / gogo(默认) /
+    chisel / frpc / frps / suo5 / ksubdomain / AntSword  → 在 arm64 上跑不了
+
+也就是说 arm64 机器能跑：主程序（artex）、面板、知识库、agent、Python 工具；
+跑不了的：那批外部扫描器。需要的话自行替换成对应架构的 release。
+
+选型建议：能选 amd64 实例就选 amd64，arm64 只在别无选择时用。
+
+
+八、容器 / WSL 里特别注意
+------------------------------------------------------------
+    uname -m 在容器里返回的是**内核架构（宿主机）**，不一定是镜像里二进制的架构。
+    容器内更准的判断：
+        dpkg --print-architecture     （Debian 系）
+        file /bin/sh                  （看 ELF 头）
+        file $(command -v artex)
+
+    另外 WSL2 里跑的是真实内核架构，直接 uname -m 即可。
+
+
+九、装之前再确认两件事（跟架构无关，但同样会挡住安装）
+------------------------------------------------------------
+    ss -ltnp | grep -E '5432|8787'
+        → 5432 被别的 PostgreSQL 占用会撞端口；8787 被占则面板起不来
+
+    id -u
+        → 0 表示 root。root 可以装，脚本已适配（内部用 runuser 切到 postgres 用户）
+          非 root 需要 sudo 权限
+
+
+附：安装顺序
+------------------------------------------------------------
+    chmod +x artex *.sh
+    ./install-deps.sh      # 装系统包 + 初始化数据库 + Python 工具，5-10 分钟
+    ./start-artex.sh       # 起服务
+    # 浏览器打开 http://<服务器IP>:8787 ，首次进 /setup 设密码

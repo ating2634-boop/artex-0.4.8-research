@@ -1,0 +1,147 @@
+﻿ARTEX Windows 版 · 数据库起不来怎么办
+============================================================
+
+先看一个数字：装机失败的原因里，九成是下面第一种。
+照着「症状」对号入座即可，不需要按顺序读。
+
+
+一、症状：日志里写着「不允许管理员权限的用户运行」
+------------------------------------------------------------
+报错原文（在 包根\pgdata\server.err.log 里，窗口上也会显示）：
+
+    不允许管理员权限的用户运行 PostgreSQL 服务器.
+    服务器必须以一个非特权的用户身份启动以避免可能的系统安全性问题.
+    参阅文档获取更多有关如何正确启动服务器的信息.
+
+原因：PostgreSQL 服务端有一条硬规则 —— 不允许以管理员（提权）身份运行。
+      这台机器通常属于两种情况之一：
+        · UAC 被关掉了（EnableLUA=0），双击任何程序都是全权限
+        · 用内置 Administrator 账户登录，且「管理员批准模式」未启用
+      结果是双击 启动.bat 也带着管理员令牌，PG 直接拒绝启动。
+
+
+二、30 秒判断
+------------------------------------------------------------
+最省事：在包根目录双击 诊断.bat，看最前面几行：
+
+    [用户] SERVER\Administrator
+    [提权] True                <- True 就是这个问题
+    [UAC ] EnableLUA=0         <- 0 表示 UAC 关闭
+
+手动判断也行：
+
+    whoami
+    Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' |
+        Select EnableLUA, FilterAdministratorToken
+
+    EnableLUA = 1 且 FilterAdministratorToken = 1  -> 正常，双击就是普通权限
+    EnableLUA = 0                                  -> UAC 关了，要处理
+
+
+三、解决（三种，按推荐顺序）
+------------------------------------------------------------
+
+方案 A：开 UAC（推荐，改一次永久有效）
+
+  内置 Administrator 账户必须两个键都设；自己建的管理员账户只需第一个。
+
+    $k = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
+    Set-ItemProperty $k -Name EnableLUA -Value 1
+    Set-ItemProperty $k -Name FilterAdministratorToken -Value 1
+
+  验证：
+
+    Get-ItemProperty $k | Select EnableLUA, FilterAdministratorToken
+
+  两个都要是 1。然后 **必须重启**（不重启不生效）。
+
+  重启后：直接双击 启动.bat —— 不要右键「以管理员身份运行」。
+
+
+方案 B：受限令牌（不想动系统设置，但每次要这样开）
+
+    runas /trustlevel:0x20000 "cmd /c D:\ARTEX-Friend\启动.bat"
+
+  注意：UAC 已关闭时这个办法**可能不生效**（受限令牌机制依赖 UAC）。
+  如果启动后仍提示「这个窗口是以管理员身份打开的」，说明没降下来，
+  只能走方案 A 或 C。
+
+
+方案 C：建一个普通用户来跑（最可靠，适合长期挂着）
+
+    net user artex "换成你的密码" /add
+    net localgroup Users artex /add
+    icacls "D:\ARTEX-Friend" /grant artex:(OI)(CI)F /T
+    runas /user:artex "cmd /c D:\ARTEX-Friend\启动.bat"
+
+  要点：
+    · 千万不要把 artex 加进 Administrators 组，否则又变成提权
+    · 包不要放在某个用户的桌面/文档下，放到 D:\ 这种公共位置
+    · 以后每次用 runas 起，或者干脆用这个账户登录系统
+
+
+四、权限改完之后紧跟着的坑：pgdata 属主
+------------------------------------------------------------
+如果这台机器之前用提权身份跑过「初始化数据库.bat」，pgdata 目录是按管理员
+账户创建的。权限降下来后，报错会换成「权限不足」而不是「不允许管理员」。
+
+先确认有没有数据要留：
+
+  刚装的、没录数据的 —— 直接删掉重来最干净：
+      Remove-Item "D:\ARTEX-Friend\pgdata" -Recurse -Force
+      然后重新双击 初始化数据库.bat
+
+  有数据要保留 —— 把权限给全：
+      icacls "D:\ARTEX-Friend\pgdata" /grant "$env:USERNAME:(OI)(CI)F" /T
+
+
+五、其它「数据库起不来」的对照表
+------------------------------------------------------------
+把 server.err.log 的最后十几行对着这张表看：
+
+  日志关键字                                     原因                     处理
+  lock file "postmaster.pid" already exists      上次没正常关闭（断电/强杀） 删 pgdata\postmaster.pid 再启动
+  0xC000013A / received fast shutdown request    控制台被关或被 Ctrl+C      删 pid，用 启动.bat 启动（它已脱离控制台）
+  缺少 vcruntime140.dll / 0xc000007b             没装 VC++ 运行库           装 vc_redist.x64.exe
+  could not write lock file / permission denied  目录权限不对               icacls 给当前用户完全控制
+  could not bind / Address already in use        端口被别的程序占了         netstat -ano | findstr :15433
+  could not open file "pg_xact/..."              杀软在扫/锁 pgdata         加排除后重试
+  进程直接消失、日志空                           杀软删了 postgres.exe      加排除后重新解压覆盖
+
+端口速查：
+  netstat -ano | findstr ":8787"
+  netstat -ano | findstr ":15433"
+
+
+六、回滚
+------------------------------------------------------------
+想把 UAC 改回去（某些老软件不适应时）：
+
+    $k = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
+    Set-ItemProperty $k -Name EnableLUA -Value 0
+    Set-ItemProperty $k -Name FilterAdministratorToken -Value 0
+
+然后重启。注意改回去之后，这套包又会起不来。
+
+
+七、装成功了是什么样
+------------------------------------------------------------
+启动.bat 的窗口里应该出现这两行：
+
+    已应用部署者默认配置（破甲开关全开 / 预设 4 套 / 拦截规则 8 条）
+    已就绪: http://127.0.0.1:8787
+
+浏览器打开 http://127.0.0.1:8787 ，首次进 /setup 设登录密码（用户名固定 LAOWEI），
+然后到「API KEY 配置」填你自己的模型 Key。
+
+没看到「已应用部署者默认配置」那行，说明破甲默认没落地：
+多半是 settings 表还没建好就执行了，重启一次即可（脚本会自动重试）。
+
+
+八、还是不行
+------------------------------------------------------------
+双击 诊断.bat，它会生成 诊断结果.txt，里面包含：
+  系统版本 / 是否提权 / UAC 状态 / 端口占用 / pgdata 状态 /
+  server.err.log 末 10 行 / Python、git、java、node、VC++ 运行库 / 包内关键文件
+
+把这个文件发回来，基本一眼定位。

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size:A4; margin:18mm 16mm 16mm; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:"Microsoft YaHei","PingFang SC","Source Han Sans SC",sans-serif;
+    color:#1a1a18; font-size:10.5pt; line-height:1.65;
+  }
+  h1 { font-size:22pt; color:#e16d47; margin:0 0 4pt; letter-spacing:-.3pt; }
+  .sub { color:#7a736c; font-size:9.5pt; margin-bottom:16pt; }
+  h2 {
+    font-size:14pt; color:#1a1a18; margin:20pt 0 8pt;
+    padding-bottom:5pt; border-bottom:2px solid #e16d47;
+  }
+  h3 { font-size:11.5pt; margin:13pt 0 5pt; color:#b8542f; }
+  p { margin:6pt 0; }
+  code {
+    font-family:"Cascadia Code","Consolas",monospace;
+    font-size:9.3pt; color:#b8542f; font-weight:600;
+  }
+  pre {
+    font-family:"Cascadia Code","Consolas",monospace;
+    border-left:3px solid #e16d47; border-top:1px solid #ece7e0;
+    border-right:1px solid #ece7e0; border-bottom:1px solid #ece7e0;
+    padding:9pt 12pt; margin:7pt 0;
+    font-size:8.8pt; line-height:1.62; white-space:pre-wrap;
+    color:#2a2a26; overflow-wrap:break-word;
+  }
+  .note {
+    border-left:3px solid #e16d47; border-top:1px solid #f0e2d8;
+    border-right:1px solid #f0e2d8; border-bottom:1px solid #f0e2d8;
+    padding:8pt 12pt; margin:8pt 0; font-size:9.5pt;
+  }
+  .warn {
+    border-left:3px solid #c9564f; border-top:1px solid #f0d8d3;
+    border-right:1px solid #f0d8d3; border-bottom:1px solid #f0d8d3;
+    padding:8pt 12pt; margin:8pt 0; font-size:9.5pt;
+  }
+  table { border-collapse:collapse; width:100%; margin:8pt 0; font-size:9pt; }
+  th { border-bottom:2px solid #e0dbd4; text-align:left; padding:5pt 8pt; border:1px solid #e0dbd4; font-weight:700; }
+  td { padding:5pt 8pt; border:1px solid #e8e4dd; vertical-align:top; }
+  ul, ol { margin:6pt 0 6pt 18pt; }
+  li { margin:3pt 0; }
+  .step {
+    display:inline-block; background:#e16d47; color:#fff;
+    width:20pt; height:20pt; line-height:20pt; text-align:center;
+    border-radius:50%; font-weight:800; font-size:10pt; margin-right:7pt;
+  }
+  .pagebreak { page-break-before:always; break-before:page; }
+  .cover { text-align:center; height:calc(297mm - 34mm); display:flex; flex-direction:column; justify-content:center; align-items:center; }
+  .cover h1 { font-size:30pt; }
+  .cover .tag { color:#e16d47; font-size:13pt; letter-spacing:3pt; margin-top:10pt; }
+  .cover .meta { color:#8a837c; font-size:10pt; margin-top:56pt; line-height:2; }
+  hr { border:none; border-top:1px solid #e8e4dd; margin:14pt 0; }
+</style>
+</head>
+<body>
+
+<!-- ══ 封面 ══ -->
+<div class="cover">
+  <h1>ARTEX 使用教程</h1>
+  <div class="tag">安装 · 部署 · 接入 ScopeSentry</div>
+  <div class="meta">
+    版本 0.4.3<br>
+    适用平台：Windows 10/11 · Linux · macOS<br>
+    更新日期：2026-11-07
+  </div>
+</div>
+
+<div class="pagebreak"></div>
+
+<!-- ══ 第一部分 ══ -->
+<h1>第一部分　安装 ARTEX</h1>
+<div class="sub">解压即用，不需要装数据库、不需要装 Python、不需要装任何运行时。</div>
+
+<h2>1.1 系统要求</h2>
+<table>
+  <tr><th style="width:22%">项目</th><th>要求</th></tr>
+  <tr><td>操作系统</td><td>Windows 10/11 x64、Ubuntu 20.04+、macOS 11+</td></tr>
+  <tr><td>内存</td><td>建议 8 GB 以上（ARTEX + PostgreSQL 常驻约 1.5 GB）</td></tr>
+  <tr><td>磁盘</td><td>约 5 GB（含 14035 个 nuclei 模板和工具链）</td></tr>
+  <tr><td>网络</td><td>需要能访问模型 API；打靶时需要能访问目标</td></tr>
+</table>
+
+<h2>1.2 Windows 安装</h2>
+
+<p><span class="step">1</span><b>解压</b></p>
+<p>把 <code>ARTEX-0.4.3-win-x64.zip</code> 解压到任意目录，例如 <code>D:\artex</code>。</p>
+<div class="note">
+  <b>不要</b>放在 <code>C:\Program Files</code> 底下 —— PostgreSQL 需要写权限，Program Files 有 UAC 保护会启动失败。
+</div>
+
+<p><span class="step">2</span><b>启动</b></p>
+<p>双击根目录的 <code>start.bat</code>。首次启动会自动：</p>
+<ul>
+  <li>把 <code>pgdata-empty</code> 改名成 <code>pgdata</code>（初始化空数据库）</li>
+  <li>拉起 PostgreSQL（监听 <code>127.0.0.1:15433</code>）</li>
+  <li>拉起 ARTEX（监听 <code>127.0.0.1:8787</code>）</li>
+  <li>自动打开浏览器</li>
+</ul>
+<div class="warn">
+  <b>需要管理员权限吗？</b>不需要。如果脚本检测到你是管理员权限运行，会提示你改用普通权限（PostgreSQL 拒绝在管理员 token 下启动）。
+</div>
+
+<p><span class="step">3</span><b>设置管理员密码</b></p>
+<p>浏览器打开后，按引导设置面板登录密码。用户名默认 <code>ARTEX</code>。</p>
+
+<p><span class="step">4</span><b>配置模型 API</b></p>
+<p>进入左侧菜单 <code>智能 → API KEY 配置</code>，点顶部内置的 <b>「乐视无审查」</b>卡片，URL 和模型名已填好，只需补 API Key。或者点「新建」自己填。</p>
+<table>
+  <tr><th style="width:18%">字段</th><th>说明</th></tr>
+  <tr><td>名称</td><td>随便起，仅用于界面显示</td></tr>
+  <tr><td>格式</td><td><code>openai</code>（绝大多数中转站）/ <code>anthropic</code>（Claude 官方）</td></tr>
+  <tr><td>模型</td><td>模型名，如 <code>deepseek-v4.1-flash</code>、<code>claude-sonnet-4-5</code></td></tr>
+  <tr><td>Base URL</td><td>接口地址，OpenAI 格式一般到 <code>/v1</code> 结尾</td></tr>
+  <tr><td>API Key</td><td>你的密钥</td></tr>
+</table>
+<p>填完点右下角 <b>「测试连接」</b>，成功后再点 <b>「新建」</b>。新建的配置不会自动激活，要在卡片上点 <b>「设为激活」</b>。</p>
+
+<h2>1.3 Linux 安装</h2>
+
+<pre>tar -xzf ARTEX-0.4.3-linux-x64.tar.gz
+cd ARTEX-0.4.3-Linux-amd64
+sudo ./install-deps.sh          # 需要 root + 联网
+sudo ./start-artex.sh</pre>
+
+<p><code>install-deps.sh</code> 会做四件事：</p>
+<ol>
+  <li>装系统依赖（PostgreSQL、nmap、Python 等）</li>
+  <li>初始化数据库、写入随机密码到 <code>config.json</code></li>
+  <li>装 Python 工具（impacket / netexec / pypykatz / sqlmap / dirsearch）</li>
+  <li>把 nuclei 模板软链到 <code>~/nuclei-templates</code> 并写 config</li>
+</ol>
+
+<div class="note">
+  <b>离线环境</b>：<code>install-deps.sh</code> 里有联网步骤，离线时会跳过并告警，主程序仍能起来，只是 impacket 这类 Python 工具需要事后手动补。
+</div>
+
+<h2>1.4 macOS 安装</h2>
+<pre>tar -xzf ARTEX-0.4.3-mac-arm64.tar.gz     # 或 mac-x64
+cd ARTEX-0.4.3-macOS-arm64
+chmod +x artex-arm64 start-artex.sh
+./start-artex.sh</pre>
+<div class="warn">
+  <b>首次运行会被 Gatekeeper 拦</b>：系统设置 → 隐私与安全性 → 点「仍要打开」。或者命令行 <code>xattr -d com.apple.quarantine artex-arm64</code>。
+</div>
+
+<h2>1.5 首次登录</h2>
+<table>
+  <tr><th style="width:26%">项目</th><th>值</th></tr>
+  <tr><td>控制台地址</td><td><code>http://localhost:8787</code></td></tr>
+  <tr><td>用户名</td><td><code>ARTEX</code></td></tr>
+  <tr><td>密码</td><td>首次启动时你自己设的</td></tr>
+  <tr><td>数据库端口</td><td><code>15433</code>（不是默认的 5432）</td></tr>
+</table>
+
+<h2>1.6 忘记密码怎么办</h2>
+<p>双击根目录的 <code>重置密码.bat</code>（Linux 用 <code>./reset-password.sh</code>），按提示输入新密码。</p>
+
+<div class="pagebreak"></div>
+
+<!-- ══ 第二部分 ══ -->
+<h1>第二部分　部署 ScopeSentry</h1>
+<div class="sub">ScopeSentry 是资产测绘平台。ARTEX 通过 MCP 协议调用它，让 agent 能查「这个目标历史上扫过什么」。</div>
+
+<h2>2.1 它和 ARTEX 是什么关系</h2>
+<table>
+  <tr><th style="width:24%">角色</th><th>职责</th></tr>
+  <tr><td>ARTEX</td><td>执行渗透任务，需要「目标有哪些资产」这个前置信息</td></tr>
+  <tr><td>ScopeSentry</td><td>持续测绘资产（子域名、URL、端口、指纹、敏感信息），存进自己的库</td></tr>
+  <tr><td>连接方式</td><td>ScopeSentry 暴露 MCP 接口 → ARTEX 的 agent 通过工具调用它</td></tr>
+</table>
+
+<div class="note">
+  <b>ScopeSentry 不是必需的。</b>没有它 ARTEX 照样能跑完整流程，只是 agent 会自己从头扫一遍资产。有它的话开局就能拿到历史测绘结果，省时间也省流量。
+</div>
+
+<h2>2.2 前置条件</h2>
+<ul>
+  <li>一台能装 Docker 的机器（Linux 推荐，4 GB 内存以上）</li>
+  <li>已装 Docker 和 Docker Compose</li>
+  <li>80/443/8082 端口可用（8082 是 Web 界面）</li>
+</ul>
+
+<pre># 检查 Docker 是否就绪
+docker --version
+docker compose version</pre>
+
+<h2>2.3 单机部署</h2>
+
+<p><span class="step">1</span><b>克隆仓库</b></p>
+<pre>git clone https://github.com/Autumn-27/ScopeSentry.git
+cd ScopeSentry</pre>
+
+<p><span class="step">2</span><b>修改数据库密码</b></p>
+<p>编辑根目录的 <code>.env</code> 文件，改 MongoDB 和 Redis 的账号密码。</p>
+<div class="warn">
+  <b>密码里不要用 <code>@</code> 等特殊字符</b> —— 连接串拼接会解析失败，容器起不来但报错不明显。
+</div>
+
+<p><span class="step">3</span><b>启动</b></p>
+<pre>docker compose -f single-host-deployment.yml up -d</pre>
+<p>会起四个容器：</p>
+<table>
+  <tr><th style="width:30%">容器名</th><th>作用</th></tr>
+  <tr><td><code>scope-sentry</code></td><td>Web 服务端（界面 + 管理）</td></tr>
+  <tr><td><code>scopesentry-scan</code></td><td>扫描节点（实际发请求的）</td></tr>
+  <tr><td><code>Mongodb</code></td><td>数据库</td></tr>
+  <tr><td><code>Redis</code></td><td>任务队列</td></tr>
+</table>
+
+<p><span class="step">4</span><b>拿初始账号</b></p>
+<pre>docker logs scope-sentry</pre>
+<p>日志里会打印初始用户名、密码，以及插件二次验证密码。</p>
+
+<p><span class="step">5</span><b>访问界面</b></p>
+<p>浏览器打开 <code>http://&lt;服务器IP&gt;:8082</code>，用上面的账号登录。</p>
+
+<div class="note">
+  <b>数据位置</b>：数据库和 Redis 会挂载到项目根目录的 <code>data/</code> 下。迁移时把 <code>data/</code> 整个搬走即可。<br>
+  <b>注意</b>：<code>data/</code> 一旦生成，之后改 <code>.env</code> 里的密码不会生效 —— 密码已经写进数据文件了。要改密码得先删 <code>data/</code> 重建。
+</div>
+
+<h2>2.4 忘记 ScopeSentry 密码</h2>
+<p>执行这条命令把密码重置为 <code>ScopeSentry</code>：</p>
+<pre>docker exec -it scopesentry-mongodb mongosh -u admin -p password --eval \
+  'db = db.getSiblingDB("ScopeSentry"); \
+   db.user.updateOne({ "username": "ScopeSentry" }, \
+   { $set: { "password": "b0ce71fcbed8a6ca579d52800145119cc7d999dc8651b62dfc1ced9a984e6e64" } })'</pre>
+
+<h2>2.5 生成 MCP API Key</h2>
+<p>登录 ScopeSentry 后，在系统设置里找到 <b>MCP / API Key</b> 相关的配置项，生成一个 Key。格式长这样：</p>
+<pre>ssk_BuvqMXC4Pausv26w4EtUCyzWzkFCSOWD7ush54md</pre>
+<div class="warn">
+  <b>这个 Key 只显示一次</b>，生成后立刻复制保存。丢了只能重新生成（旧 Key 立即失效）。
+</div>
+
+<div class="pagebreak"></div>
+
+<!-- ══ 第三部分 ══ -->
+<h1>第三部分　把 ScopeSentry 接进 ARTEX</h1>
+<div class="sub">核心就一件事：在 ARTEX 里建一条名字必须叫 <code>ScopeSentry</code> 的 MCP 连接。</div>
+
+<h2>3.1 确认 ScopeSentry 的 MCP 地址</h2>
+<p>MCP 接口一般挂在 ScopeSentry 服务端的另一个端口上，路径固定是 <code>/mcp</code>。格式：</p>
+<pre>http://&lt;ScopeSentry服务器IP&gt;:&lt;MCP端口&gt;/mcp</pre>
+<p>如果在同一台机器上，就是 <code>http://127.0.0.1:&lt;端口&gt;/mcp</code>。</p>
+<div class="note">
+  <b>怎么确认端口</b>：看 ScopeSentry 的 <code>docker compose ps</code> 输出，找暴露了 MCP 的那个。或者看它的文档/配置里 MCP 相关项。
+</div>
+
+<h2>3.2 在 ARTEX 里新建 MCP 连接</h2>
+
+<p><span class="step">1</span>进入 ARTEX 左侧菜单 <code>智能 → MCP</code>，点 <b>「新建」</b>。</p>
+
+<p><span class="step">2</span>按下表填写：</p>
+<table>
+  <tr><th style="width:22%">字段</th><th>值</th></tr>
+  <tr><td><b>名称</b></td><td><code>ScopeSentry</code> —— <b>必须一字不差</b>，大小写敏感</td></tr>
+  <tr><td>传输方式</td><td><code>http</code></td></tr>
+  <tr><td>URL</td><td><code>http://&lt;IP&gt;:&lt;端口&gt;/mcp</code></td></tr>
+  <tr><td>环境变量</td><td><code>X-API-Key</code> = <code>ssk_你的Key</code></td></tr>
+  <tr><td>跳过 TLS 校验</td><td>用自签证书时打开，否则关</td></tr>
+</table>
+
+<div class="warn">
+  <b>名称必须叫 <code>ScopeSentry</code></b>。ARTEX 的资产同步功能是<b>按名字查</b>这条记录的（<code>findMCPByName("ScopeSentry")</code>），叫别的名字连得上但同步页面会报「数据源不存在」。
+</div>
+
+<p><span class="step">3</span>保存后，在 MCP 列表里点这条记录的 <b>「查看工具」</b>，应该能看到十几个工具：</p>
+<pre>mcp__ScopeSentry__count_assets
+mcp__ScopeSentry__get_asset_detail
+mcp__ScopeSentry__create_project
+mcp__ScopeSentry__create_scan_task
+mcp__ScopeSentry__get_task
+...</pre>
+<p>能看到工具列表 = 连接成功。</p>
+
+<h2>3.3 把工具授权给 Agent</h2>
+<p>连上了不等于 agent 会用。还要在 <b>「系统 → Agent」</b> 里，给需要测绘的 agent 勾上这些工具。</p>
+<table>
+  <tr><th style="width:26%">Agent</th><th>建议</th></tr>
+  <tr><td><code>worker</code></td><td>✅ 必开 —— 打点主力，开局要看目标历史资产</td></tr>
+  <tr><td><code>worker.intranet</code></td><td>✅ 内网横向时查内网资产</td></tr>
+  <tr><td><code>pentest</code></td><td>✅ 独立跑全链，自己测绘</td></tr>
+  <tr><td><code>exploit</code></td><td>✅ 利用阶段查资产详情</td></tr>
+  <tr><td><code>planner</code></td><td>✅ 派活前判断攻击面</td></tr>
+  <tr><td><code>mainagent</code></td><td>✅ 用户说「扫一下」时能落地</td></tr>
+  <tr><td><code>verifier</code> / <code>retester</code></td><td>❌ 不用 —— 只管验证和复测</td></tr>
+  <tr><td><code>kb_curator</code></td><td>❌ 不用 —— 管知识库的</td></tr>
+</table>
+
+<h2>3.4 验证连接</h2>
+<p>进 <b>「情报 → 资产同步」</b>页面，看状态卡片：</p>
+<table>
+  <tr><th style="width:30%">状态</th><th>含义</th></tr>
+  <tr><td><code>configured: true</code></td><td>MCP 记录存在</td></tr>
+  <tr><td><code>enabled: true</code></td><td>已启用</td></tr>
+  <tr><td><b><code>reachable: true</code></b></td><td><b>关键</b> —— 真连上了</td></tr>
+  <tr><td><code>tools: [...]</code></td><td>列出的工具名</td></tr>
+</table>
+<p>如果是 <code>reachable: false</code>，按顺序排查：</p>
+<ol>
+  <li>ScopeSentry 容器在跑吗？<code>docker compose ps</code></li>
+  <li>MCP 端口通吗？<code>curl http://IP:端口/mcp</code></li>
+  <li>API Key 对吗？<code>X-API-Key</code> 头有没有拼错</li>
+  <li>ARTEX 能不能访问那个 IP？（跨机器时检查防火墙）</li>
+</ol>
+
+<h2>3.5 用起来</h2>
+<p>连接正常后，在「资产同步」页可以做两件事：</p>
+<ul>
+  <li><b>拉项目列表</b> —— 看 ScopeSentry 里有哪些项目</li>
+  <li><b>选一个项目同步</b> —— 把它的资产（子域名 / IP / URL / 端口）搬进 ARTEX 的 <code>assets</code> 表</li>
+</ul>
+<p>同步完，这些资产就出现在 ARTEX 的「情报 → 资产」里，可以直接在任务里引用。</p>
+
+<div class="note">
+  <b>agent 怎么用</b>：任务跑起来后，worker 会在开局调 <code>mcp__ScopeSentry__count_assets</code> 看目标有没有历史数据；有的话接着查详情，没有才自己从头扫。这个决策是 agent 自己做的，不需要你干预。
+</div>
+
+<div class="pagebreak"></div>
+
+<!-- ══ 附录 ══ -->
+<h1>附录　常见问题</h1>
+
+<h2>A. ARTEX 起不来</h2>
+<table>
+  <tr><th style="width:32%">现象</th><th>排查</th></tr>
+  <tr><td>双击 start.bat 闪一下就没了</td><td>看根目录 <code>artex-err.log</code></td></tr>
+  <tr><td>页面打不开</td><td><code>netstat -ano | findstr 8787</code> 确认在监听</td></tr>
+  <tr><td>报「数据库连不上」</td><td>看 <code>pgdata/startup.log</code>；多半是端口被占或 pgdata 权限不对</td></tr>
+  <tr><td>agent 不干活</td><td>「API KEY 配置」里确认有一条是<b>激活</b>状态，且点「测试连接」能通</td></tr>
+  <tr><td>知识库为空</td><td>日志里搜 <code>[kb]</code>，确认加载了多少条</td></tr>
+</table>
+
+<h2>B. nuclei 扫不出东西</h2>
+<p>先看「工具」页顶部那张 <b>nuclei 模板库</b>卡片：</p>
+<table>
+  <tr><th style="width:24%">状态</th><th>处理</th></tr>
+  <tr><td><b>已就绪</b>（绿）</td><td>正常，直接扫</td></tr>
+  <tr><td><b>未配置</b>（黄）</td><td>重启 ARTEX，它会自动写 nuclei 的 config</td></tr>
+  <tr><td><b>缺失</b>（红）</td><td>包里的 <code>nuclei-templates</code> 目录丢了，重新解压</td></tr>
+</table>
+<p>命令行验证：<code>cd data/tools &amp;&amp; nuclei -tl</code>，应该列出 13000+ 个模板。</p>
+
+<h2>C. ScopeSentry 连不上</h2>
+<ol>
+  <li><code>docker compose ps</code> 看四个容器是不是都 Up</li>
+  <li><code>docker logs scope-sentry --tail 50</code> 看有没有报错</li>
+  <li>确认 MCP 端口在监听：<code>ss -tlnp | grep &lt;端口&gt;</code></li>
+  <li>跨机器时，ARTEX 机器上 <code>curl http://ScopeSentryIP:端口/mcp</code> 能不能通</li>
+  <li>API Key 有没有过期或被重新生成过</li>
+</ol>
+
+<h2>D. 升级到新版本</h2>
+<p>用新包根目录的 <code>覆盖升级.bat</code>，选你正在用的 ARTEX 目录。它会：</p>
+<ul>
+  <li>停进程 → 备份 <code>config.json</code> → 覆盖程序 → 还原配置 → 自检</li>
+  <li><b>不动</b> <code>pgdata/</code>（数据库）、<code>app/data/</code>（任务产物）、<code>jwt.key</code></li>
+</ul>
+<div class="note">
+  0.4.2 升 0.4.3 不需要跑数据库迁移 —— schema 完全没变，启动即用。
+</div>
+
+<h2>E. 端口一览</h2>
+<table>
+  <tr><th style="width:20%">端口</th><th style="width:30%">服务</th><th>说明</th></tr>
+  <tr><td><code>8787</code></td><td>ARTEX 控制台</td><td>浏览器访问这个</td></tr>
+  <tr><td><code>8788</code></td><td>流量代理</td><td>MITM 抓包</td></tr>
+  <tr><td><code>15433</code></td><td>PostgreSQL</td><td><b>不是</b>默认的 5432</td></tr>
+  <tr><td><code>8082</code></td><td>ScopeSentry Web</td><td>资产测绘界面</td></tr>
+</table>
+<p>端口冲突时：数据库端口改 <code>pgdata/postgresql.conf</code> 的 <code>port</code> 并同步 <code>config.json</code>；控制台端口用 <code>artex -addr :其他端口</code>。</p>
+
+<hr>
+<p style="color:#8a837c;font-size:9pt;text-align:center;margin-top:16pt">
+  ARTEX 0.4.3 · 2026-11-07<br>
+  更多文档见包内 ARTEX部署指南.md / ARTEX故障排查.md
+</p>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+{
+  "_comment": "ARTEX 外部工具钉版清单（期 6 部署链加固）。path 相对 data 目录；env 为可选的路径覆盖环境变量（与运行时的解析顺序一致：env 优先）。sha256 空串 = 未钉（宁可留空也不编造），启动与 artex doctor 只校验非空的；哈希不匹配只警告不阻断（用户可能自编译）。已钉的哈希来自 2026-09 linux/amd64 实际部署的二进制；换版本时同步更新。impacket/nxc/pypykatz 是 Python venv 工具，部署时用符号链接指到 venv 入口（如 tools/nxc -> postx-venv/bin/nxc），impacket 条目链接到 venv bin 目录（目录条目只查存在性）。",
+  "tools": [
+    {
+      "name": "suo5",
+      "purpose": "HTTP 隧道 CLI：目标无出网时经 webshell payload 建 socks5",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "e0e83bbcdae5bddc0cf1367207f454b32b6c110ebfa2a46589c18932fdb946ac",
+      "path": "tools/suo5",
+      "env": "ARTEX_SUO5_PATH",
+      "category": "tunnel"
+    },
+    {
+      "name": "suo5-payloads",
+      "purpose": "suo5 的 webshell payload 目录（suo5.jsp/php/aspx，按会话语言选用）",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "",
+      "path": "tools/suo5-payloads",
+      "env": "ARTEX_SUO5_PAYLOADS_DIR",
+      "category": "tunnel"
+    },
+    {
+      "name": "chisel",
+      "purpose": "反向 TCP 隧道：目标能出网时建反向 socks5 / 单端口转发",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "ca5f8e5247f1a044b8be45ef03187726b9af3ac30fd93fb5bb54144e34ed3738",
+      "path": "tools/chisel",
+      "env": "ARTEX_CHISEL_PATH",
+      "category": "tunnel"
+    },
+    {
+      "name": "gogo",
+      "purpose": "内网端口扫描与服务识别（红队向，低噪声；端口参数 -p 1-1000，预设名为 top1/top2）",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "c3f56039ca1b647d2f64a4c541877638d8d39631eeea7a23f9595cf578a46d87",
+      "path": "tools/gogo",
+      "env": "",
+      "category": "arsenal"
+    },
+    {
+      "name": "naabu",
+      "purpose": "快速端口扫描（projectdiscovery）",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "e0662f20172cafde8d695ad0680d11957823f90d0c676d41878d0e3f7c7628fd",
+      "path": "tools/naabu",
+      "env": "",
+      "category": "arsenal"
+    },
+    {
+      "name": "httpx",
+      "purpose": "HTTP 服务探活与指纹/标题识别（projectdiscovery）",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "95129b2771ad64e675a436279bdfb72cbf00000ebab482f045d021fffff6fbeb",
+      "path": "tools/httpx",
+      "env": "",
+      "category": "arsenal"
+    },
+    {
+      "name": "katana",
+      "purpose": "Web 爬虫与端点发现（projectdiscovery）",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "e3be8ccbddb7c3b5afb63ef7e8b926c8ffa18b992babff9f9f3d45d74f510f89",
+      "path": "tools/katana",
+      "env": "",
+      "category": "arsenal"
+    },
+    {
+      "name": "fscan",
+      "purpose": "内网综合扫描：端口/服务/弱口令一把梭",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "34973a25a3d67077fccd687a46bf6ad737ecac7ea6133a5993915901f193114a",
+      "path": "tools/fscan",
+      "env": "",
+      "category": "arsenal"
+    },
+    {
+      "name": "impacket",
+      "purpose": "Windows 协议工具集（psexec/wmiexec/secretsdump 等，Python venv；目录条目只查存在性）",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "",
+      "path": "tools/impacket",
+      "env": "",
+      "category": "arsenal"
+    },
+    {
+      "name": "mimikatz",
+      "purpose": "Windows 凭据提取（目标侧投递执行）",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1",
+      "path": "tools/mimikatz.exe",
+      "env": "",
+      "category": "arsenal"
+    },
+    {
+      "name": "pypykatz",
+      "purpose": "Python 版 Windows 凭据提取（离线解析 LSASS dump；venv 入口符号链接）",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "0c72a30fce6af9dbc482fea0f896bc153947a9e3455619cd1fed6f244eb15846",
+      "path": "tools/pypykatz",
+      "env": "",
+      "category": "arsenal"
+    },
+    {
+      "name": "laZagne",
+      "purpose": "本机保存密码批量提取（浏览器/邮件/WiFi 等，目标侧投递执行）",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "dc06d62ee95062e714f2566c95b8edaabfd387023b1bf98a09078b84007d5268",
+      "path": "tools/laZagne.exe",
+      "env": "",
+      "category": "arsenal"
+    },
+    {
+      "name": "ligolo-agent",
+      "purpose": "ligolo-ng 反向隧道 agent（目标侧运行，TUN 组网）",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "1c7581cb54dab15b61cc8b5fee944d12f8cf96510f993637b91ce57aecbacaa0",
+      "path": "tools/ligolo-agent",
+      "env": "",
+      "category": "arsenal"
+    },
+    {
+      "name": "ligolo-proxy",
+      "purpose": "ligolo-ng 反向隧道 proxy（攻击机侧运行，TUN 组网）",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "1050d3113bf1a40c3417910aee929038146bd459d80c9fbd4822bd15eb0476f7",
+      "path": "tools/ligolo-proxy",
+      "env": "",
+      "category": "arsenal"
+    },
+    {
+      "name": "peass",
+      "purpose": "权限提升枚举脚本集（linpeas/winpeas，目录条目）",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "",
+      "path": "tools/peass",
+      "env": "",
+      "category": "arsenal"
+    },
+    {
+      "name": "nxc",
+      "purpose": "NetExec：SMB/WinRM 等协议执行与口令喷洒（原 CrackMapExec；venv 入口符号链接）",
+      "version": "1.5.1",
+      "platform": "windows/amd64",
+      "sha256": "42a9411676f9643cf71920f1e4072dbd43d2c80dafad65cea46455b8e2603222",
+      "path": "tools/nxc",
+      "env": "",
+      "category": "arsenal"
+    },
+    {
+      "name": "penelope",
+      "purpose": "反弹 shell handler（期 5 reverse_listen 受管进程，Python）",
+      "version": "",
+      "platform": "windows/amd64",
+      "sha256": "220e32085699033e1021d2679695142b0410f391644a0476b669c263f05f2a79",
+      "path": "tools/penelope.py",
+      "env": "",
+      "category": "arsenal"
+    },
+    {
+      "name": "wordlists",
+      "purpose": "常用字典目录：dir-common-10769.txt（目录/文件爆破）、subdomain-20024.txt（子域枚举）、top_100.txt（端口）",
+      "version": "",
+      "platform": "any",
+      "sha256": "",
+      "path": "tools/wordlists",
+      "env": "ARTEX_WORDLISTS_DIR",
+      "category": "arsenal"
+    },
+    {
+      "name": "dirsearch",
+      "purpose": "Python 目录/文件爆破（tools/dirsearch/dirsearch.py，需 Python 解释器）",
+      "version": "",
+      "platform": "any",
+      "sha256": "",
+      "path": "tools/dirsearch",
+      "env": "ARTEX_DIRSEARCH_DIR",
+      "category": "arsenal"
+    },
+    {
+      "name": "oneforall",
+      "purpose": "OneForAll 子域收集（Python，内置 thirdparty/massdns 的 Windows 版；API key 均为空占位，需自行在 config/api.py 填）",
+      "version": "0.4.5",
+      "platform": "any",
+      "sha256": "",
+      "path": "tools/oneforall",
+      "env": "ARTEX_ONEFORALL_DIR",
+      "category": "arsenal"
+    },
+    {
+      "name": "gospider",
+      "purpose": "轻量爬虫：URL/JS 收集，recon-pipeline 的爬站环节",
+      "version": "1.1.6",
+      "platform": "windows/amd64",
+      "sha256": "38fd600c1b772de81e3c5a03b8836e5015f4fd5a5089e9c2bb165975bd0971ec",
+      "path": "tools/gospider.exe",
+      "env": "",
+      "category": "recon",
+      "note": "官方不发 Windows 构建，此文件由 GOOS=windows 从 master 源码交叉编译"
+    },
+    {
+      "name": "frpc",
+      "purpose": "frp 隧道客户端（目标侧/内网侧）",
+      "version": "0.62.1",
+      "platform": "windows/amd64",
+      "sha256": "14cd52ca87fea607852b3a8e194146eeabe6ce87976cd1fc6327b74caebb6c77",
+      "path": "tools/frpc.exe",
+      "env": "",
+      "category": "tunnel"
+    },
+    {
+      "name": "frps",
+      "purpose": "frp 隧道服务端（自有 VPS 侧）",
+      "version": "0.62.1",
+      "platform": "windows/amd64",
+      "sha256": "9068c17a3959ee289ab646fc8dea13fa161f686e666630d342427aec5314245b",
+      "path": "tools/frps.exe",
+      "env": "",
+      "category": "tunnel"
+    }
+  ]
+}

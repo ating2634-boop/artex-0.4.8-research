@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>ARTEX poster vertical</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1440px; }
+  body {
+    background:#0f0e0d;
+    font-family:"Microsoft YaHei","PingFang SC","Source Han Sans SC",sans-serif;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    padding:56px 56px 52px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* 背景光雾 */
+  .bglogo {
+    position:absolute;
+    width:1360px; height:1360px;
+    left:50%; top:22%;
+    transform:translate(-50%,-50%);
+    filter:blur(76px) saturate(1.5) brightness(1.1);
+    opacity:.44; z-index:0;
+  background:radial-gradient(circle at 46% 42%, #c96a4a 0%, #8a4a2f 34%, transparent 68%);}
+  .bglogo2 {
+    position:absolute;
+    width:680px; height:680px;
+    left:50%; top:18%;
+    transform:translate(-50%,-50%);
+    filter:blur(42px) saturate(1.6) brightness(1.25);
+    opacity:.32; z-index:0;
+  background:radial-gradient(circle at 50% 50%, #b87552 0%, transparent 66%);}
+  body::before {
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(circle at 50% 22%, transparent 14%, rgba(10,9,9,.78) 62%, #0a0909 100%);
+    z-index:1;
+  }
+  body::after {
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.023) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.023) 1px, transparent 1px);
+    background-size:74px 74px;
+    -webkit-mask-image:radial-gradient(circle at 50% 26%, #000 16%, transparent 70%);
+    z-index:1;
+  }
+  .z { position:relative; z-index:3; }
+
+  /* ── 顶部 ── */
+  .top { display:flex; align-items:center; gap:18px; }
+  .logo {
+    width:76px; height:76px; border-radius:20px; object-fit:cover;
+    mix-blend-mode:screen;
+    filter:contrast(1.06) saturate(1.1);
+  }
+  .brand { font-size:22px; font-weight:800; letter-spacing:3px; color:#f5f1ea; }
+  .brand span { display:block; font-size:12px; font-weight:400; letter-spacing:1.5px; color:#8a7f74; margin-top:3px; }
+  .top .right { margin-left:auto; display:flex; align-items:center; gap:10px; }
+  .inner {
+    font-size:12px; font-weight:800; letter-spacing:1.4px;
+    color:#ff9b6a;
+    border:1px solid rgba(255,155,106,.42);
+    border-radius:999px;
+    padding:6px 13px;
+    background:linear-gradient(100deg, rgba(255,155,106,.14), rgba(244,114,182,.10));
+  }
+  .tag {
+    font-size:12px; letter-spacing:1px; color:#e16d47;
+    border:1px solid rgba(225,109,71,.35); border-radius:999px;
+    padding:6px 13px; background:rgba(225,109,71,.07);
+  }
+
+  /* ── 标题 ── */
+  .h1 {
+    margin-top:0px;
+    font-size:0px; font-weight:900; line-height:0.95; letter-spacing:4px;
+  }
+  .h1b {
+    margin-top:6px;
+    font-size:74px; font-weight:900; line-height:1; letter-spacing:-1.1px;
+    color:#ffffff;
+  }
+  .h1 .grad {
+    background:linear-gradient(98deg,#e16d47 0%,#b87552 42%,#d8855f 76%,#c96a4a 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 26px rgba(124,58,237,.42));
+  }
+  .h2 {
+    margin-top:10px;
+    font-size:34px; font-weight:900; line-height:1.15; letter-spacing:-.6px;
+    white-space:nowrap;
+    color:#dce7f3;
+  }
+  .h2x {
+    margin-left:16px; padding-left:16px;
+    border-left:2px solid rgba(92,232,255,.42);
+    color:#ef8a63; font-weight:800;
+    text-shadow:0 0 22px rgba(225,109,71,.28);
+  }
+
+
+  .qs {
+    margin-top:20px;
+    border:1px solid rgba(120,150,200,.22); border-radius:12px;
+    background:linear-gradient(180deg,rgba(32,28,26,.72),rgba(18,16,15,.72));
+    padding:11px 13px;
+    backdrop-filter:blur(6px);
+  }
+  .qs-h { display:flex; align-items:center; gap:7px; font-size:14px; font-weight:800; color:#f5f1ea; }
+  .qs-h i { font-style:normal; font-size:14px; }
+  .qs-sub { margin-left:8px; font-size:11px; font-weight:500; color:#63748c; }
+  .qs-row { margin-top:8px; display:flex; gap:9px; align-items:center; }
+  .qs-input {
+    flex:1; padding:9px 12px; border:1px solid rgba(120,150,200,.24); border-radius:8px;
+    background:rgba(9,13,22,.62); font-size:13px; color:#63748c;
+  }
+  .qs-btn {
+    flex:0 0 auto; padding:9px 18px; border-radius:8px; background:#f2f6fb; color:#0b1020;
+    font-size:13px; font-weight:800; box-shadow:0 2px 14px rgba(200,225,255,.22);
+  }
+  .qs-modes { margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; }
+  .qs-modes .m {
+    padding:6px 10px; border-radius:7px; border:1px solid rgba(120,150,200,.20);
+    background:rgba(16,22,36,.6); font-size:12px; color:#a2968a; font-weight:600;
+  }
+  .qs-modes .m i { font-style:normal; margin-right:4px; opacity:.9; font-weight:700; }
+  .qs-tip { margin-top:8px; font-size:11px; color:#8a7f74; }
+  .qs-tip2 { color:#8a7f74; margin-left:3px; }
+  .qs-tip3 { color:#6f665c; margin-left:10px; }
+  .qs-modes .m.on {
+    border-color:rgba(92,232,255,.62); background:rgba(30,70,105,.55);
+    color:#e16d47; font-weight:800; box-shadow:0 0 16px rgba(225,109,71,.18);
+  }
+
+  .tagline {
+    margin-top:12px;
+    font-size:26px; font-weight:900; letter-spacing:.5px;
+    color:#f0ebe3;
+  }
+  .tagline b {
+    background:linear-gradient(98deg,#e16d47,#c96a4a);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sub { margin-top:12px; font-size:20px; line-height:1.55; color:#8a7f74; }
+
+  /* ── 能力 ── */
+  .caps {
+    margin-top:26px;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px 16px;
+  }
+  .cap { display:flex; align-items:baseline; gap:9px; }
+  .dot {
+    width:7px; height:7px; border-radius:50%; flex-shrink:0;
+    box-shadow:0 0 12px currentColor; transform:translateY(-3px);
+  }
+  .cap .k { font-size:19px; font-weight:800; color:#e2ecf7; white-space:nowrap; }
+  .cap .v { font-size:15px; color:#8a7f74; }
+
+  /* ── 吹点 ── */
+  .boast {
+    margin-top:30px;
+    display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
+    font-size:23px; color:#a2968a; letter-spacing:.4px; font-weight:700;
+  }
+  .boast b {
+    color:#ef8a63; font-weight:900; font-size:29px;
+    text-shadow:0 0 20px rgba(225,109,71,.6), 0 0 40px rgba(225,109,71,.26);
+  }
+  .boast em {
+    width:4px; height:4px; border-radius:50%;
+    background:#4a443e; display:inline-block; align-self:center;
+  }
+
+  /* ── 数据面板 ── */
+  .panel {
+    margin-top:34px;
+    padding:30px 30px;
+    border-radius:18px;
+    background:linear-gradient(145deg, rgba(225,109,71,.05), rgba(200,120,90,.055));
+    border:1px solid rgba(255,255,255,.075);
+  }
+  .panel-t {
+    font-size:12px; letter-spacing:4px; color:#7d7268; font-weight:600;
+    margin-bottom:20px;
+  }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:24px 0; }
+  .stat:not(:nth-child(3n)) { border-right:1px solid rgba(255,255,255,.06); }
+  .stat:not(:nth-child(3n+1)) { padding-left:24px; }
+  .num {
+    font-size:42px; font-weight:900; line-height:1; letter-spacing:-1.2px;
+    background:linear-gradient(158deg,#ef8a63,#e16d47 58%,#c47a8e);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .lbl { margin-top:10px; font-size:17px; color:#8a7f74; }
+
+  .record {
+    margin-top:18px; padding-top:16px;
+    border-top:1px solid rgba(255,255,255,.08);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .rec b {
+    display:block;
+    font-size:30px; font-weight:900; line-height:1; letter-spacing:-.6px;
+    background:linear-gradient(150deg,#ef8a63,#e16d47 60%,#c47a8e);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .rec span { display:block; margin-top:6px; font-size:15px; color:#8a7f74; }
+  .record i { width:1px; height:30px; background:rgba(255,255,255,.07); display:inline-block; }
+
+  /* ── CTA ── */
+  .cta {
+    margin-top:22px;
+    padding:18px 26px;
+    border-radius:16px;
+    border:1px solid rgba(225,109,71,.28);
+    background:linear-gradient(110deg, rgba(225,109,71,.09), rgba(200,120,90,.11));
+    box-shadow:0 0 34px rgba(225,109,71,.10);
+    text-align:center;
+    font-size:32px; font-weight:900; letter-spacing:4px;
+    color:#ef8a63;
+    text-shadow:0 0 20px rgba(225,109,71,.5);
+  }
+
+  /* ── 流程条 ── */
+  .chain {
+    margin-top:24px;
+    display:flex; align-items:center;
+    padding:22px 20px;
+    border-radius:14px;
+    background:linear-gradient(135deg, rgba(225,109,71,.05), rgba(200,120,90,.05));
+    border:1px solid rgba(255,255,255,.065);
+  }
+  .step { flex:1; text-align:center; }
+  .step .n { font-size:11px; color:#6f665c; letter-spacing:1px; margin-bottom:6px; font-weight:700; }
+  .step .t { font-size:23px; font-weight:900; color:#f5f1ea; letter-spacing:.5px; }
+  .step .d { margin-top:4px; font-size:11px; color:#8a7f74; }
+  .arrow { color:#5a524a; font-size:17px; padding:0 1px; }
+
+  /* 数据条 */
+  .kn-metrics { margin-top:26px; display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    background:linear-gradient(180deg,rgba(32,28,26,.72),rgba(12,16,26,.72));
+    border:1px solid rgba(120,150,200,.18); border-radius:12px; padding:22px 0; }
+  .kn-metrics .m { text-align:center; position:relative; }
+  .kn-metrics .m + .m::before {
+    content:""; position:absolute; left:0; top:50%; transform:translateY(-50%);
+    width:1px; height:44px; background:rgba(120,150,200,.16);
+  }
+  .kn-metrics .n {
+    font-size:46px; font-weight:900; letter-spacing:-1.4px;
+    background:linear-gradient(120deg,#e16d47,#c96a4a);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .kn-metrics .l { margin-top:5px; font-size:12.5px; color:#7c8ea6; letter-spacing:.4px; }
+
+  /* 大标语 */
+  .kn-slogan {
+    margin-top:26px; text-align:center; font-size:38px; font-weight:900;
+    letter-spacing:-.6px; line-height:1.2;
+    background:linear-gradient(98deg,#e16d47 0%,#b87552 45%,#d8855f 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .kn-slogan-s { margin-top:8px; text-align:center; font-size:14px; color:#8a7f74; letter-spacing:1.2px; }
+</style>
+
+<style>
+  /* ── 内网/shell 专题海报 ── */
+  .kn-title {
+    margin-top:34px; font-size:74px; font-weight:900; line-height:1.02;
+    letter-spacing:-2.2px;
+    background:linear-gradient(98deg,#e16d47 0%,#b87552 40%,#d8855f 74%,#c96a4a 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .kn-sub {
+    margin-top:16px; font-size:26px; font-weight:700; color:#dce7f3; letter-spacing:.2px;
+  }
+  .kn-sub em { font-style:normal; color:#ef8a63; }
+  .kn-lede {
+    margin-top:14px; font-size:15.5px; color:#7e91a9; line-height:1.65;
+  }
+
+  /* 闭环四步 */
+  .kn-chain { margin-top:34px; display:flex; align-items:stretch; gap:0; }
+  .kn-step {
+    flex:1; position:relative;
+    background:linear-gradient(180deg,rgba(32,28,26,.86),rgba(12,16,26,.86));
+    border:1px solid rgba(90,140,220,.22); border-radius:12px;
+    padding:22px 18px 20px;
+  }
+  .kn-step + .kn-step { margin-left:10px; }
+  .kn-step::after {
+    content:""; position:absolute; right:-9px; top:50%; width:8px; height:2px;
+    background:linear-gradient(90deg,#e16d47,#d8855f); transform:translateY(-50%);
+  }
+  .kn-step:last-child::after { display:none; }
+  .kn-num {
+    font-size:11px; font-weight:900; letter-spacing:1.6px;
+    color:#e16d47; opacity:.75;
+  }
+  .kn-h { margin-top:9px; font-size:27px; font-weight:900; color:#f5f1ea; letter-spacing:.4px; }
+  .kn-d { margin-top:10px; font-size:13px; color:#7c8ea6; line-height:1.55; }
+  .kn-d b { color:#ef8a63; font-weight:700; }
+  .kn-step.hot { border-color:rgba(92,232,255,.42); box-shadow:0 0 0 1px rgba(92,232,255,.12) inset; }
+
+  /* 能力卡 2×2 */
+  .kn-grid { margin-top:28px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .kn-card {
+    background:linear-gradient(145deg,rgba(225,109,71,.05),rgba(200,120,90,.055));
+    border:1px solid rgba(120,150,200,.20); border-radius:12px; padding:20px 20px;
+  }
+  .kn-card .t { display:flex; align-items:center; gap:9px; font-size:18px; font-weight:900; color:#f5f1ea; }
+  .kn-card .t i {
+    font-style:normal; width:22px; height:22px; border-radius:6px;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:12px; background:rgba(92,232,255,.14); color:#e16d47;
+  }
+  .kn-card .d { margin-top:10px; font-size:13px; color:#7c8ea6; line-height:1.6; }
+  .kn-card .d b { color:#a9c4e0; font-weight:700; }
+
+  /* 对比条 */
+  .kn-vs { margin-top:26px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .kn-vs .col { border-radius:12px; padding:19px 20px; border:1px solid rgba(120,150,200,.16); }
+  .kn-vs .old { background:rgba(40,16,20,.5); border-color:rgba(248,113,113,.22); }
+  .kn-vs .new { background:rgba(12,34,40,.5); border-color:rgba(92,232,255,.28); }
+  .kn-vs .cap { font-size:11px; font-weight:900; letter-spacing:1.4px; }
+  .kn-vs .old .cap { color:#f87171; }
+  .kn-vs .new .cap { color:#e16d47; }
+  .kn-vs p { margin-top:10px; font-size:13.5px; line-height:1.75; color:#8b9db4; }
+  .kn-vs .new p { color:#c3d6e8; }
+
+  /* 底部工具条 */
+  .kn-tools {
+    margin-top:24px; display:flex; flex-wrap:wrap; gap:7px;
+  }
+  .kn-tools span {
+    font-size:12px; font-weight:700; padding:7px 11px; border-radius:6px;
+    color:#a2968a; background:rgba(16,22,36,.7); border:1px solid rgba(120,150,200,.18);
+  }
+  .kn-tools span.on { color:#ef8a63; border-color:rgba(92,232,255,.34); background:rgba(6,40,52,.6); }
+
+  .kn-cta {
+    margin-top:20px; text-align:center; font-size:26px; font-weight:900; letter-spacing:1px;
+    padding:18px 0; border-radius:12px;
+    color:#ef8a63;
+    background:linear-gradient(180deg,rgba(225,109,71,.08),rgba(200,120,90,.06));
+    border:1px solid rgba(92,232,255,.30);
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="bglogo glow-a"></div>
+  <div class="bglogo2 glow-b"></div>
+
+  <div class="top z">
+    <img class="logo" src="file:///D:/ARTEX/attachments/v1/objects/a7/a7cfe005bfc432071e1692a45faceb1b422636e89fdbcaa016e93376a216fcd7" alt="ARTEX">
+    <div class="brand">ARTEX<span>全流程无人值守</span></div>
+    <div class="right">
+      <div class="inner">内部版</div>
+      <div class="tag">v0.4.3</div>
+    </div>
+  </div>
+
+  <div class="kn-title z">钻进内网</div>
+  <div class="kn-sub z">从<em>一台马</em>，到<em>整个网段</em></div>
+  <div class="kn-lede z">落马 → 登记 → 建隧道 → 横向。四步全由 agent 自己走完，中间不用人碰。</div>
+
+  <div class="kn-chain z">
+    <div class="kn-step">
+      <div class="kn-num">STEP 01</div>
+      <div class="kn-h">落马</div>
+      <div class="kn-d">看到写入面就上马，<br>不是记一条漏洞了事</div>
+    </div>
+    <div class="kn-step">
+      <div class="kn-num">STEP 02</div>
+      <div class="kn-h">登记</div>
+      <div class="kn-d"><b>register_session</b><br>马进平台台账才算数</div>
+    </div>
+    <div class="kn-step hot">
+      <div class="kn-num">STEP 03</div>
+      <div class="kn-h">建隧道</div>
+      <div class="kn-d"><b>suo5</b> 免出网 / <b>chisel</b> 出网<br>adapter 自动选</div>
+    </div>
+    <div class="kn-step">
+      <div class="kn-num">STEP 04</div>
+      <div class="kn-h">进内网</div>
+      <div class="kn-d">任务级代理自动接管<br>工具直接用</div>
+    </div>
+  </div>
+
+  <div class="kn-grid z">
+    <div class="kn-card">
+      <div class="t"><i>◆</i>加密马</div>
+      <div class="d">AES-256-GCM <b>全密文</b>传输，随机填充破流量签名，变量名随机化，每会话独立密钥</div>
+    </div>
+    <div class="kn-card">
+      <div class="t"><i>◇</i>免出网</div>
+      <div class="d">suo5 走 <b>HTTP 入向</b>建 SOCKS5，payload 按会话语言自动选 jsp / php / aspx</div>
+    </div>
+    <div class="kn-card">
+      <div class="t"><i>▣</i>自动代理</div>
+      <div class="d">隧道 alive 即刻切任务级 MITM 上游，<b>nmap / nuclei / curl</b> 不用再单独配</div>
+    </div>
+    <div class="kn-card">
+      <div class="t"><i>▤</i>实时台账</div>
+      <div class="d">会话 / 隧道 / 凭据 <b>三个 tab</b>，10 秒自动刷新，建完自己长出来</div>
+    </div>
+  </div>
+
+  <div class="kn-vs z">
+    <div class="col old">
+      <div class="cap">传统做法</div>
+      <p>手工传马 → 手工连 → 手工配 proxychains → 手工扫内网。换台机器全部重来，隧道进程还没人回收。</p>
+    </div>
+    <div class="col new">
+      <div class="cap">ARTEX</div>
+      <p>agent 自己落马、自己登记、自己建隧道，代理自动接管。台账可查，<b>tunnel_teardown</b> 一键回收。</p>
+    </div>
+  </div>
+
+  <div class="kn-tools z">
+    <span class="on">generate_webshell</span><span class="on">register_session</span>
+    <span class="on">session_exec</span><span class="on">session_eval</span>
+    <span class="on">session_read</span><span class="on">session_write</span>
+    <span class="on">tunnel_probe</span><span class="on">tunnel_deploy</span>
+    <span class="on">tunnel_list</span><span class="on">tunnel_teardown</span>
+    <span>add_credential</span><span>list_credentials</span><span>list_sessions</span>
+  </div>
+
+  <div class="kn-metrics z">
+    <div class="m"><div class="n">13</div><div class="l">作战工具</div></div>
+    <div class="m"><div class="n">2</div><div class="l">加密马语言</div></div>
+    <div class="m"><div class="n">3</div><div class="l">隧道适配器</div></div>
+    <div class="m"><div class="n">0</div><div class="l">手工配置</div></div>
+  </div>
+
+  <div class="kn-slogan z">从打点到收网，一条链不断</div>
+  <div class="kn-slogan-s z">DROP A SHELL · REGISTER · TUNNEL · GO INSIDE</div>
+
+  <div class="kn-cta z">感兴趣的佬私信</div>
+
+<div style="height:26px"></div>
+</body>
+</html>

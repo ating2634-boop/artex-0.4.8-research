@@ -1,0 +1,85 @@
+﻿ARTEX 迁移包 —— 使用说明
+================================================================
+
+一、包里有什么
+
+  <包根>\ARTEX\      平台的全部：artex.exe（前端已内嵌）、源码、data\（军火库、
+                     流量、会话、草稿）、启动/停止脚本、config.json
+  <包根>\pgsql\      PostgreSQL 程序（便携安装，874 MB）
+  <包根>\pgdata\     数据库集群：你所有的任务、发现、资产、设置都在这（186 MB）
+  <包根>\redteam\    知识库家目录：knowledge.db + pocs\（条目附件）
+                     ※ 若打包时用了 -WithDshToolkit，还含 toolkit\（冰蝎/蚁剑/jdk 等
+                       DSH 自带工具，1.6 GB）——ARTEX 本身不用它
+  ARTEX\migration\   这两个脚本 + 本说明
+
+  ★ 缺一个都不行：没有 pgsql\ 服务起不来；没有 pgdata\ 库是空的；
+    没有 redteam\ 知识库是空的。
+
+
+二、在新电脑上怎么用（三步）
+
+  1) 把整个 artex-migrate.zip 拷到新电脑（U 盘 / 局域网共享都行），解压到任意目录，
+     例如 D:\artex-pkg\
+     务必保持结构：D:\artex-pkg\ARTEX\  D:\artex-pkg\pgsql\  D:\artex-pkg\pgdata\  D:\artex-pkg\redteam\
+
+  2) 校验完整性（可选但建议）：
+     在 zip 所在目录执行
+         certutil -hashfile artex-migrate.zip SHA256
+     与 artex-migrate.zip.sha256 里的值对比，一致再往下做。
+
+  3) 【以管理员身份】打开 PowerShell，运行：
+         powershell -ExecutionPolicy Bypass -File D:\artex-pkg\ARTEX\migration\新机部署.ps1
+
+     脚本会：落盘 → 改路径 → 重建目录联接与 venv → 加 Defender 排除 →
+     启动 PostgreSQL 和 ARTEX → 跑 artex doctor 自检。
+     跑完打开 http://localhost:8787 即可。
+
+  常用参数：
+         -InstallRoot E:\             装到别的盘（换盘符会自动改写知识库附件路径）
+         -CallbackAddr 192.168.1.50    直接指定回连地址，避免交互询问
+         -PgPassword xxx              数据库口令与旧机不同时
+         -NoStart                     只部署不启动
+         -RebuildVenv                 强制重建 Python venv
+
+
+三、部署脚本会自动处理的（你不用管）
+
+  · config.json 的 knowledge_dir、callback_addr
+  · scripts\start-artex.ps1 / stop-artex.ps1 里写死的 D:\pgsql、D:\pgdata、D:\ARTEX
+  · data\tools\impacket 目录联接（打包时排除了，解包后重建）
+  · 前端构建依赖 web\node_modules（约 760MB）没进包 —— 界面已嵌进 artex.exe，
+    新机不需要；只有你想在新机上重新构建界面时，才在 web\ 下跑一次 npm install
+  · 本机旧版本备份 artex.old-*.exe 没进包（迁移无意义，新机上不需要回滚副本）
+  · 日常启停：双击根目录的 启动ARTEX.bat / 停止ARTEX.bat（转发到 scripts\start-artex.ps1 /
+    stop-artex.ps1）。启动默认不开浏览器，要自动开加 -Open；只动数据库用 start-pg.bat / stop-pg.bat。
+  · 知识库里 336 条条目的附件绝对路径前缀（盘符/用户名变了才需要）
+  · Windows Defender 排除（不加的话 naabu/fscan/mimikatz/winPEAS 会被静默删掉）
+  · 目标已存在时——先把旧目录改名成 *.old-<时间戳>，绝不删除
+
+四、需要你留意的几种情况
+
+  1) 数据库口令：新机沿用旧机的（CHANGE_ME_STRONG_PASSWORD）。想改口令，改完要同步
+     D:\pgdata\postgresql.conf 里的监听端口（默认 15433）；用 -PgPassword 参数即可。
+  2) 回连地址 callback_addr：装完请确认它等于【新电脑的局域网 IP】，否则反弹 shell
+     连不回来。改完在界面上不用重启，但已运行的会话要重新发起。
+  3) Python：军火库里的 impacket / nxc / pypykatz、以及"自定义 script 工具"需要
+     系统 Python。旧机用的是 D:\Python313。新机没装 Python 的话，装一个 3.x（建议同路径
+     D:\Python313）再重跑本脚本，会自动重建 venv 与 nxc/pypykatz 包装。
+  4) VC++ 运行库：PostgreSQL 起不来、日志报缺少 DLL 时，装一下
+     "Microsoft Visual C++ Redistributable"（2013 x64 及以上）。
+  5) 防火墙：要给别人访问界面/流量代理时，放行 8787；内网隧道用的
+     24000-25000、任务代理 25100-25199 端口段按需放行。只本机用则不必。
+  6) 知识库条目附件的绝对路径：若新机盘符/用户名与旧机不同，脚本会自动改写
+     knowledge.db 里的 path 前缀（改写前自动备份 knowledge.db.pre-migrate）。
+     条目正文本身存在库里，不受影响。
+
+
+五、常见问题
+
+  · 启动后打不开网页？
+    看 D:\ARTEX\data\artex-err.log；若出现"等待 schema 迁移锁超过 60s"，说明有一个
+     PostgreSQL 会话异常残留握锁，按报错里给的 SQL 清一下即可。
+  · 想连旧机的数据一起用？
+    旧机和新机别同时连同一个 pgdata（会坏库）。要并行就各用各的 pgdata。
+  · 想回滚？
+    把部署时改名产生的 *.old-<时间戳> 目录改回原名即可，脚本没删任何东西。

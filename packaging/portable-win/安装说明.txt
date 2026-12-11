@@ -1,0 +1,147 @@
+ARTEX 便携包 · 安装与使用说明
+============================================================
+
+一、这个包是什么
+------------------------------------------------------------
+一套可直接运行的 ARTEX 平台：
+  · 平台本体（前端已内嵌，无需浏览器插件/Node）
+  · 内置工具库（Windows 原生 + 部分 Linux 侧工具）
+  · 知识库（448 条经验条目，目标标识已替换为 <target>）
+  · PostgreSQL 便携版（无需另装数据库）
+  · 破甲模式（4 套预设）与 8 条命令拦截：装完即生效，不需要手工配
+
+不含：任何人的账号、API Key、登录密码、客户资料、真实交付件。
+附带：redteam\engagements、redteam\runs、redteam\out 是历史演练记录示例，
+      随包作为演示数据；要干净包直接删掉这三个目录，不影响平台运行。
+      另外 data\traffic\_ca 是自签的流量代理证书，要换自己的删掉重新生成即可。
+
+二、运行要求
+------------------------------------------------------------
+· Windows 10 / 11，64 位
+· 内存 ≥ 8 GB，磁盘 ≥ 10 GB
+· 需要 Microsoft Visual C++ 2015-2022 运行库（多数机器已有）
+· 建议解压到 D:\ARTEX 这类短路径；不要放中文/带空格的目录
+· 不要在压缩包里直接双击运行，先完整解压
+
+三、安装（三步）
+------------------------------------------------------------
+1) 解压后，先在杀软里给这三个目录加排除（否则 fscan/mimikatz 会被删）：
+      <包根>\ARTEX\data\tools
+      <包根>\redteam\toolkit
+      <包根>\pgsql
+   如果是公司电脑无法加排除，部分工具会被静默删除。
+
+2) 双击「初始化数据库.bat」
+   它会在 pgdata\ 建库、生成随机数据库密码并写入 ARTEX\config.json。
+   正常结束显示「初始化完成」。
+   （这一步只建库和写密码，不写业务配置——破甲与拦截的默认值在首次启动时应用。）
+
+3) 双击「启动.bat」
+   浏览器自动打开 http://127.0.0.1:8787
+   首次进入会要求设置登录密码；用户名固定 LAOWEI。
+   首次启动会自动应用「部署者默认配置」（破甲开关 / 4 套预设 / 8 条拦截规则），
+   控制台出现「已应用部署者默认配置（破甲开关全开 / 预设 4 套 / 拦截规则 8 条）」
+   就绪。这一步只做一次；之后你在面板里改的任何设置都会保留，重启不覆盖。
+   登录后到「API KEY 配置」页添加你自己的模型 Key（平台不自带 Key）。
+
+停止：双击「停止.bat」。
+
+三·补、目录与端口说明
+------------------------------------------------------------
+· 包可以放在任意盘符/目录（如 E:\tools\ARTEX），所有脚本用相对路径。
+· 初始化时会把知识库绝对路径写进 ARTEX\config.json：
+  已初始化后不要再移动整个目录；移动了要么重跑「初始化数据库」，
+  要么手工改 config.json 里的 knowledge_dir。
+· 初始化支持自定义数据库端口：
+    powershell -File init-db.ps1 -PgPort 15434
+  启动脚本会自动读 config.json 里的端口，不需要再改脚本。
+
+四、端口
+------------------------------------------------------------
+8787  平台面板
+8788  全局流量代理
+15433 PostgreSQL（被占用时初始化自动顺延 15434-15444）
+24000-25000 / 25100-25199  隧道与任务级代理端口池
+
+端口被占用时：面板改启动参数 -addr :其他端口；数据库端口见 ARTEX\config.json
+里 database.port，改完同步改 pgdata\postgresql.conf 的 port。
+
+五、工具说明
+------------------------------------------------------------
+本包已尽量做全，分四块：
+
+1) Windows 原生（ARTEX\data\tools + redteam\toolkit，共 28 个入口）
+   fscan / gogo / httpx / katana / naabu / chisel / suo5 /
+   ligolo-agent / ligolo-proxy / dnsx / subfinder / nuclei / ffuf /
+   frpc / frps / mimikatz / LaZagne / winPEAS
+   · nuclei 模板库自带：包根 nuclei-templates（14,365 条）
+   · 端口预设：ARTEX\packaging\ports
+
+2) Python 工具（包内带 venv，启动时自动适配本机 Python）
+   impacket / netexec(nxc) / pypykatz / sqlmap
+   · 启动.bat 会调用 python-setup.ps1 自动识别：
+       - 本机有 Python 3.13 → 直接复用包内 venv（离线，秒级）
+       - 只有其它 3.9+ 版本 → 用本机 Python 重建 venv 并联网安装依赖（2–5 分钟）
+       - 完全没有 Python → 提示安装（winget install Python.Python.3.13）
+   · 入口：nxc / pypykatz / sqlmap 在命令行直接可用；
+     impacket 在 ARTEX\data\tools\impacket\ 下
+
+3) Java 工具（包内已带 OpenJDK 21，目录 java\）
+   Behinder / Godzilla 的 jar 直接可用：java -jar godzilla.jar
+   · 启动.bat 会设置 JAVA_HOME 与 PATH
+
+4) Nmap（包内已带，目录 nmap\）
+   · 常规 TCP 扫描（-sT）开箱可用
+   · SYN 扫描（-sS）需要安装 Npcap 驱动，否则自动退回 -sT
+
+仍不可用（包里只有 Linux 版或未打包）：
+   jdk11（Linux）、AntSword（Linux）、ksubdomain（Linux）、
+   hydra / hashcat / john（未打包，爆破走跳板机或 Python 脚本）
+
+六、知识库
+------------------------------------------------------------
+位置：redteam\knowledge.db（448 条，378 条已验证）
+附件：redteam\pocs（POC 文件）、redteam\patches（补丁/脚本）
+条目里的 target / engagement 字段已清空；正文里的目标标识统一替换为 <target>，
+个别条目正文仍保留官方 URL 或模板示例原样，使用时按需替换。
+说明：redteam\engagements、runs、out 是历史演练记录示例（随包附带），
+      需要干净包就删掉这三个目录。
+
+六·补、破甲与拦截的默认配置
+------------------------------------------------------------
+装完默认就是：
+  · 破甲模式：全局开启。逐 Agent 开关为开的是
+      主 / 执行 / Auto / 渗透测试 / 漏洞复测 / 漏洞验证 / 漏洞利用 /
+      云安全接管 / 免杀
+    （「执行·内网」按部署者取舍默认关；其余未列出的 Agent 默认关，
+      需要时在面板里逐个打开）
+  · 破甲预设 4 套：老杨 / 大将军 / grok4.7 / "TG: @xiaomajiang9919"破甲加强版（当前生效 8 号）
+  · 命令拦截 8 条；资产拦截规则为空
+这些默认值只应用一次（在 settings 里写 defaults.deployment_state=applied 作标记），
+之后你在面板里的改动持久保存，重启不会覆盖。
+想恢复出厂默认：删掉这个标记再启动一次——
+    psql -h 127.0.0.1 -p <config.json 里的端口> -U postgres -d artex \
+      -c "delete from settings where key='defaults.deployment_state'"
+
+七、常见问题
+------------------------------------------------------------
+· 初始化报「缺少 DLL」→ 安装 VC++ 2015-2022 运行库（vc_redist.x64.exe）
+· 端口 15433 被占用 → 初始化时会自动改用 15434-15444 里第一个空闲端口
+  （启动脚本自动跟随 config.json，无需手工改）；
+  如需固定端口：powershell -File init-db.ps1 -PgPort 端口号
+· 启动后浏览器打不开 → 看 ARTEX\data\artex-err.log 与 pgdata\server.err.log
+· 工具「莫名其妙消失」→ 杀软删除，加排除后从包内重新解压
+· 破甲没生效 / 面板里破甲是关的 → 看启动窗口有没有「已应用部署者默认配置」；
+  没出现说明那次应用失败了（下次启动会自动重试），也可以删掉
+  defaults.deployment_state 标记后重启，或直接在面板里手动打开
+· 登录密码忘了 → 用 ARTEX\config.json 里的数据库密码执行：
+    psql -h 127.0.0.1 -p <config.json 里的端口> -U postgres -d artex
+    CREATE EXTENSION IF NOT EXISTS pgcrypto;
+    INSERT INTO settings(key,value) VALUES ('auth.password_hash', crypt('新密码', gen_salt('bf',10)))
+      ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value, updated_at=now();
+· 需要外网代理 → 「系统配置 → 全局代理」填 http://127.0.0.1:端口
+
+八、许可
+------------------------------------------------------------
+ARTEX 主体为 AGPL-3.0；上游另有条款：商业使用需单独授权。
+本包内知识库与工具仅限个人学习与授权测试使用。
