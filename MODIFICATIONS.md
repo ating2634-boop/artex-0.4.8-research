@@ -31,6 +31,11 @@
 4. **新增文件**
    `patch_artex.py`、`MODIFICATIONS.md`、`SHA256SUMS.txt`、`README.md`。
 
+5. **移除 `.github/workflows/release.yml`**
+   该 CI 工作流对研究存档无用，内容为自动打包发布流程，且其中含有占位式连接串
+   `postgres://artex:artex@`；另外 GitHub 不允许无 `workflow` scope 的令牌推送该路径。
+   仅删除此目录，**未改其他任何文件**。
+
 ---
 
 ## 二、Release 附件的修改
